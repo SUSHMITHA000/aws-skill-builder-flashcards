@@ -1,71 +1,227 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AWS Skill Builder Flashcards</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Skill Builder Flashcards</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <div class="app-container">
-    <header class="app-header">
-      <div class="brand">
-        <span class="badge">AWS Skill Builder</span>
-        <h1>Cloud Study Flashcards</h1>
-      </div>
+<body class="text-slate-800 flex flex-col items-center justify-between p-4 sm:p-6 md:p-8 selection:bg-amber-200 selection:text-slate-900">
 
-      <div class="controls-bar">
-        <select id="moduleFilter" aria-label="Filter by Module">
-          <option value="ALL">All Modules</option>
-        </select>
+    <!-- Header & Controls Bar -->
+    <header class="w-full max-w-3xl flex flex-col gap-4">
+        <div class="bg-[#232F3E] text-white px-5 py-4 rounded-2xl shadow-lg border border-slate-700/80 flex flex-col gap-4">
+            <!-- Top Row: Brand & Primary Actions -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FF9900] to-amber-600 flex items-center justify-center text-[#232F3E] shadow-md shadow-amber-500/20 shrink-0">
+                        <!-- Cloud Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold text-white tracking-tight">AWS Skill Builder Flashcards</h1>
+                        <p class="text-xs sm:text-sm text-slate-300 font-medium">Cumulative Course Study Deck</p>
+                    </div>
+                </div>
 
-        <label class="toggle-label">
-          <input type="checkbox" id="hideMasteredToggle" />
-          <span>Hide Mastered</span>
-        </label>
+                <!-- Action Buttons: Shuffle & Reset -->
+                <div class="flex items-center gap-2">
+                    <button onclick="shuffleDeck()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/90 text-slate-200 border border-slate-600 hover:border-[#FF9900] hover:text-[#FF9900] transition-all cursor-pointer active:scale-95" title="Shuffle active deck">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        <span>Shuffle</span>
+                    </button>
 
-        <button id="shuffleBtn" class="btn btn-secondary" title="Shuffle Cards">
-          🔀 Shuffle
-        </button>
-      </div>
+                    <button id="resetBtn" onclick="handleResetClick()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/90 text-slate-300 border border-slate-600 hover:border-rose-400 hover:text-rose-300 transition-all cursor-pointer active:scale-95" title="Clear saved mastery progress">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                        <span id="resetBtnText">Reset Progress</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Second Row: Module Dropdown & Mastery Filter -->
+            <div class="pt-3 border-t border-slate-700/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <!-- Module Selector Dropdown -->
+                <div class="flex-1 flex items-center gap-2">
+                    <label for="moduleSelect" class="text-xs font-semibold uppercase tracking-wider text-slate-400 shrink-0">Module:</label>
+                    <div class="relative w-full">
+                        <select id="moduleSelect" onchange="changeModule(this.value)" class="w-full appearance-none bg-[#161E2D] text-white text-xs sm:text-sm font-medium pl-3.5 pr-9 py-2 rounded-xl border border-slate-600 focus:outline-none focus:border-[#FF9900] transition-colors cursor-pointer">
+                            <!-- Populated dynamically from FLASHCARDS_DATA -->
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-slate-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Show All / Hide Mastered Toggle -->
+                <button id="filterBtn" onclick="toggleFilter()" class="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer bg-[#161E2D] text-slate-200 border-slate-600 hover:border-teal-400 shrink-0">
+                    <span id="filterDot" class="w-2 h-2 rounded-full bg-teal-400"></span>
+                    <span id="filterText">Show All Cards</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="w-full px-1">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-600 mb-2">
+                <span id="cardCounter">Card 1 of 9</span>
+                <span id="masteredStats" class="text-teal-700 flex items-center gap-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                    </svg>
+                    0 / 9 Mastered
+                </span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                <div id="progressBar" class="h-full bg-gradient-to-r from-[#FF9900] to-teal-500 rounded-full transition-all duration-300" style="width: 11.11%"></div>
+            </div>
+        </div>
     </header>
 
-    <div class="progress-wrapper">
-      <div class="progress-stats">
-        <span id="cardCounter">Card 1 of 9</span>
-        <span id="masteredCounter">Mastered: 0 / 9</span>
-      </div>
-      <div class="progress-track">
-        <div id="progressBar" class="progress-fill"></div>
-      </div>
-    </div>
-
-    <main class="stage">
-      <div id="flashcard" class="flashcard" tabindex="0" role="button" aria-label="Flip flashcard">
-        <div class="card-inner">
-          <div class="card-face card-front">
-            <span id="cardModuleTag" class="card-tag">Module 1</span>
-            <p id="cardFrontText" class="card-text">Loading...</p>
-            <span class="flip-hint">Click or press Space to flip</span>
-          </div>
-          <div class="card-face card-back">
-            <span class="card-tag answer-tag">Answer</span>
-            <div id="cardBackText" class="card-text answer-text">Loading...</div>
-            <span class="flip-hint">Click or press Space to flip back</span>
-          </div>
+    <!-- Main Flashcard Stage -->
+    <main class="w-full max-w-3xl my-6 flex-1 flex flex-col items-center justify-center">
+        
+        <!-- Empty State (Shown when all cards in active module are mastered and Hide Mastered is active) -->
+        <div id="emptyState" class="hidden w-full bg-white rounded-3xl p-8 sm:p-12 text-center shadow-xl border border-slate-200/80 animate-card-enter">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center border border-teal-100">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-900 mb-2">All Cards Mastered! 🎉</h2>
+            <p class="text-slate-600 max-w-md mx-auto mb-6">You've mastered every card in this selection. Switch back to showing all cards or reset your progress to practice again.</p>
+            <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="toggleFilter()" class="px-5 py-2.5 rounded-xl font-semibold bg-[#232F3E] text-white hover:bg-slate-800 transition cursor-pointer shadow-sm">
+                    Show All Cards
+                </button>
+                <button onclick="resetProgressNow()" class="px-5 py-2.5 rounded-xl font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                    Reset Progress
+                </button>
+            </div>
         </div>
-      </div>
+
+        <!-- 3D Card Container -->
+        <div id="cardStage" class="w-full perspective-container">
+            <div id="flashcard" onclick="flipCard()" class="card-inner w-full h-[340px] sm:h-[390px] md:h-[420px] cursor-pointer select-none">
+                
+                <!-- FRONT FACE -->
+                <div class="card-face bg-white border border-slate-200/90 p-6 sm:p-10 flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="frontModuleBadge" class="px-3 py-1 rounded-full text-xs font-semibold tracking-wide bg-amber-50 text-amber-800 border border-amber-200/80 truncate max-w-[70%]">
+                            Module 1: Cloud Computing Basics
+                        </span>
+                        <span class="text-xs font-medium text-slate-400 flex items-center gap-1 shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            Click or Space
+                        </span>
+                    </div>
+
+                    <div class="my-auto py-4 overflow-y-auto card-scroll text-center">
+                        <h2 id="frontText" class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 leading-snug">
+                            What is the four-part definition of cloud computing?
+                        </h2>
+                    </div>
+
+                    <div class="flex items-center justify-center text-xs text-slate-400 font-semibold uppercase tracking-wider">
+                        Question
+                    </div>
+                </div>
+
+                <!-- BACK FACE -->
+                <div class="card-face card-back bg-gradient-to-br from-[#232F3E] via-[#1B2532] to-[#0F172A] text-white border border-slate-700 p-6 sm:p-10 flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-teal-500/20 text-teal-300 border border-teal-400/30">
+                            Answer
+                        </span>
+                        <span class="text-xs font-medium text-slate-400 flex items-center gap-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            Flip back
+                        </span>
+                    </div>
+
+                    <div class="my-auto py-4 overflow-y-auto card-scroll text-center">
+                        <p id="backText" class="text-lg sm:text-xl md:text-2xl font-medium text-slate-100 leading-relaxed whitespace-pre-line">
+                            On-demand delivery of IT resources over the internet with pay-as-you-go pricing.
+                        </p>
+                    </div>
+
+                    <div id="backModuleLabel" class="flex items-center justify-center text-xs text-slate-400 font-medium truncate">
+                        Module 1: Cloud Computing Basics
+                    </div>
+                </div>
+
+            </div>
+        </div>
     </main>
 
-    <footer class="nav-controls">
-      <button id="prevBtn" class="btn btn-secondary">← Previous</button>
-      <button id="masterBtn" class="btn btn-master">✓ Mark Mastered</button>
-      <button id="nextBtn" class="btn btn-primary">Next →</button>
-    </footer>
-  </div>
+    <!-- Bottom Controls & Keyboard Shortcuts -->
+    <footer class="w-full max-w-3xl flex flex-col items-center gap-4">
+        <div id="navigationControls" class="w-full flex flex-wrap items-center justify-between gap-3">
+            <!-- Previous Button -->
+            <button id="prevBtn" onclick="prevCard()" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-3 rounded-2xl font-semibold text-sm bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 hover:border-slate-300 disabled:opacity-40 disabled:pointer-events-none transition-all shadow-xs cursor-pointer active:scale-95">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+                <span>Previous</span>
+            </button>
 
-  <!-- Load data first, then app logic -->
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+            <!-- Flip Button (Helpful on mobile & desktop) -->
+            <button onclick="flipCard()" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-3 rounded-2xl font-semibold text-sm bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-all shadow-xs cursor-pointer active:scale-95">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>Flip</span>
+            </button>
+
+            <!-- Mark as Mastered Toggle -->
+            <button id="masterBtn" onclick="toggleMastered()" class="order-first sm:order-none w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-2xl font-semibold text-sm border transition-all shadow-xs cursor-pointer active:scale-95 bg-white text-slate-700 border-slate-200 hover:border-teal-500 hover:text-teal-700">
+                <svg id="masterIcon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-400 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span id="masterBtnText">Mark as Mastered</span>
+            </button>
+
+            <!-- Next Button -->
+            <button id="nextBtn" onclick="nextCard()" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-3 rounded-2xl font-semibold text-sm bg-[#232F3E] text-white hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none transition-all shadow-md shadow-slate-900/15 cursor-pointer active:scale-95">
+                <span>Next</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Subtle Keyboard Hint -->
+        <div class="hidden sm:flex items-center gap-4 text-xs text-slate-500 font-medium">
+            <span class="flex items-center gap-1.5"><kbd class="px-2 py-0.5 bg-white border border-slate-200 rounded-md text-slate-700 shadow-2xs">Space</kbd> Flip</span>
+            <span class="flex items-center gap-1.5"><kbd class="px-2 py-0.5 bg-white border border-slate-200 rounded-md text-slate-700 shadow-2xs">←</kbd> <kbd class="px-2 py-0.5 bg-white border border-slate-200 rounded-md text-slate-700 shadow-2xs">→</kbd> Navigate</span>
+            <span class="flex items-center gap-1.5"><kbd class="px-2 py-0.5 bg-white border border-slate-200 rounded-md text-slate-700 shadow-2xs">M</kbd> Toggle Mastered</span>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-[#232F3E] text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg border border-slate-700 opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+        Notification
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
