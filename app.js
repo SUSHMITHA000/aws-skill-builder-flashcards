@@ -62,28 +62,53 @@ const resetBtnTextEl = document.getElementById('resetBtnText');
 const toastEl = document.getElementById('toast');
 const backVisualEl = document.getElementById('backVisual');
 
-// Populate Module Dropdown dynamically from FLASHCARDS_DATA
+// Populate Module Dropdown with Module Groups + Subsections
 function populateModuleDropdown() {
     const uniqueModules = [...new Set(FLASHCARDS_DATA.map(c => c.module))];
     moduleSelectEl.innerHTML = `<option value="ALL">All Modules (${FLASHCARDS_DATA.length} cards)</option>`;
+
     uniqueModules.forEach(mod => {
-        const count = FLASHCARDS_DATA.filter(c => c.module === mod).length;
-        const option = document.createElement('option');
-        option.value = mod;
-        option.textContent = `${mod} (${count})`;
-        moduleSelectEl.appendChild(option);
+        const modCards = FLASHCARDS_DATA.filter(c => c.module === mod);
+        const group = document.createElement('optgroup');
+        group.label = mod;
+
+        // Option 1: Entire Module
+        const allInModOption = document.createElement('option');
+        allInModOption.value = `MOD::${mod}`;
+        allInModOption.textContent = `${mod} — All (${modCards.length})`;
+        group.appendChild(allInModOption);
+
+        // Option 2+: Each Subsection inside this Module
+        const sections = [...new Set(modCards.map(c => c.section).filter(Boolean))];
+        sections.forEach(sec => {
+            const secCount = modCards.filter(c => c.section === sec).length;
+            const secOption = document.createElement('option');
+            secOption.value = `SEC::${mod}::${sec}`;
+            secOption.textContent = `   ↳ ${sec} (${secCount})`;
+            group.appendChild(secOption);
+        });
+
+        moduleSelectEl.appendChild(group);
     });
+
     moduleSelectEl.value = selectedModule;
 }
 
-// Get cards matching the active module selection
+// Get cards matching the active Module or Subsection selection
 function getModuleCards() {
     if (selectedModule === "ALL") {
         return deck;
     }
+    if (selectedModule.startsWith("MOD::")) {
+        const modName = selectedModule.slice(5);
+        return deck.filter(card => card.module === modName);
+    }
+    if (selectedModule.startsWith("SEC::")) {
+        const [, modName, secName] = selectedModule.split("::");
+        return deck.filter(card => card.module === modName && card.section === secName);
+    }
     return deck.filter(card => card.module === selectedModule);
 }
-
 // Get visible cards after applying both Module and Hide Mastered filters
 function getVisibleCards() {
     const moduleCards = getModuleCards();
