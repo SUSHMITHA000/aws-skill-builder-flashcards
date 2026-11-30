@@ -62,7 +62,7 @@ const resetBtnTextEl = document.getElementById('resetBtnText');
 const toastEl = document.getElementById('toast');
 const backVisualEl = document.getElementById('backVisual');
 
-// Populate Module Dropdown with Module Groups + Subsections
+// Populate Module Dropdown with Module Groups + Numbered Concepts
 function populateModuleDropdown() {
     const uniqueModules = [...new Set(FLASHCARDS_DATA.map(c => c.module))];
     moduleSelectEl.innerHTML = `<option value="ALL">All Modules (${FLASHCARDS_DATA.length} cards)</option>`;
@@ -72,19 +72,19 @@ function populateModuleDropdown() {
         const group = document.createElement('optgroup');
         group.label = mod;
 
-        // Option 1: Entire Module
+        // Option 1: Study the entire Module
         const allInModOption = document.createElement('option');
         allInModOption.value = `MOD::${mod}`;
         allInModOption.textContent = `${mod} — All (${modCards.length})`;
         group.appendChild(allInModOption);
 
-        // Option 2+: Each Subsection inside this Module
+        // Option 2+: Each Concept inside this Module
         const sections = [...new Set(modCards.map(c => c.section).filter(Boolean))];
         sections.forEach(sec => {
             const secCount = modCards.filter(c => c.section === sec).length;
             const secOption = document.createElement('option');
             secOption.value = `SEC::${mod}::${sec}`;
-            secOption.textContent = `   ↳ ${sec} (${secCount})`;
+            secOption.textContent = `   ${sec} (${secCount})`;
             group.appendChild(secOption);
         });
 
