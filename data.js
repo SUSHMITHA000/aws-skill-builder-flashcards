@@ -179,7 +179,60 @@ const FLASHCARDS_DATA = [
         module: "Module 4: AWS Shared Responsibility Model",
         front: "Why is encrypting your data important even if access controls are configured?",
         back: "If access permissions are ever accidentally left open, encryption ensures anyone who reaches the data only sees unreadable, encrypted content."
+    },
+
+
+    // --- Module 5: Cloud in Real Life - Global E-Commerce Use Case ---
+    {
+        id: "m5-1",
+        module: "Module 5: Cloud in Real Life (Global E-Commerce)",
+        front: "Scenario Overview: How does a Seattle-based e-commerce company solve global latency using AWS?",
+        back: "Because computing infrastructure farther from customers causes higher latency, the company expands from Seattle (1) into global AWS Regions—Ireland (2) and Singapore (3)—to host applications closer to European and Asian customers.",
+        visual: `<svg viewBox="0 0 460 155" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="155" rx="8" fill="#0f172a"/>
+            <!-- Continents Stylized Backdrop -->
+            <path d="M45,35 Q85,25 125,45 Q135,70 105,85 Q75,80 55,60 Z" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+            <path d="M195,30 Q245,20 275,45 Q265,75 225,75 Q195,65 195,30 Z" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+            <path d="M295,45 Q365,35 405,70 Q395,115 345,115 Q305,95 295,45 Z" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+            <!-- Connection Arcs -->
+            <path d="M85,58 Q155,15 225,48" fill="none" stroke="#ff9900" stroke-width="2" stroke-dasharray="4 3"/>
+            <path d="M225,48 Q295,20 365,88" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="4 3"/>
+            <!-- Marker 1: Seattle -->
+            <circle cx="85" cy="58" r="13" fill="#22c55e" fill-opacity="0.25" stroke="#4ade80" stroke-width="1.5"/>
+            <circle cx="85" cy="58" r="7" fill="#6366f1"/>
+            <text x="85" y="61" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">1</text>
+            <text x="85" y="83" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="600">Seattle (HQ)</text>
+            <!-- Marker 2: Ireland -->
+            <circle cx="225" cy="48" r="13" fill="#22c55e" fill-opacity="0.25" stroke="#4ade80" stroke-width="1.5"/>
+            <circle cx="225" cy="48" r="7" fill="#6366f1"/>
+            <text x="225" y="51" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">2</text>
+            <text x="225" y="73" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="600">Ireland (eu-west-1)</text>
+            <!-- Marker 3: Singapore -->
+            <circle cx="365" cy="88" r="13" fill="#22c55e" fill-opacity="0.25" stroke="#4ade80" stroke-width="1.5"/>
+            <circle cx="365" cy="88" r="7" fill="#6366f1"/>
+            <text x="365" y="91" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">3</text>
+            <text x="365" y="113" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="600">Singapore (Asia)</text>
+        </svg>`
+    },
+    {
+        id: "m5-2",
+        module: "Module 5: Cloud in Real Life (Global E-Commerce)",
+        front: "Global Expansion Step 1 (Ireland - eu-west-1): How does the company achieve high availability and fault tolerance?",
+        back: "• Multi-Region: Deploying in Ireland alongside the US increases global high availability.\n• Multi-AZ: Deploying the same configuration across at least two Availability Zones (AZs) in Ireland enables automatic failover if one AZ goes down."
+    },
+    {
+        id: "m5-3",
+        module: "Module 5: Cloud in Real Life (Global E-Commerce)",
+        front: "How does the Shared Responsibility Model help the e-commerce company in Ireland?",
+        back: "• AWS Responsibility (Security OF the cloud): AWS secures the physical data centers and underlying hardware in Ireland.\n• Customer Responsibility (Security IN the cloud): The company focuses on encrypting customer data, managing access controls, and complying with credit card (PCI) regulations."
+    },
+    {
+        id: "m5-4",
+        module: "Module 5: Cloud in Real Life (Global E-Commerce)",
+        front: "Global Expansion Step 2 (Singapore): What key business advantage does AWS provide for Asian expansion?",
+        back: "• Speed & Agility: Instead of spending months or years building physical data centers overseas, the company deploys global operations in minutes.\n• Startup Advantage: Levels the playing field by allowing small teams to reach global audiences without massive upfront capital investment."
     }
 ];
+
 
 

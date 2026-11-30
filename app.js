@@ -60,6 +60,7 @@ const filterDotEl = document.getElementById('filterDot');
 const resetBtnEl = document.getElementById('resetBtn');
 const resetBtnTextEl = document.getElementById('resetBtnText');
 const toastEl = document.getElementById('toast');
+const backVisualEl = document.getElementById('backVisual');
 
 // Populate Module Dropdown dynamically from FLASHCARDS_DATA
 function populateModuleDropdown() {
@@ -165,6 +166,7 @@ function render(animate = false) {
     backModuleLabelEl.textContent = currentCard.module;
     frontTextEl.textContent = currentCard.front;
     backTextEl.textContent = currentCard.back;
+    backVisualEl.innerHTML = currentCard.visual || "";
 
     // Update Progress Bar & Counter
     cardCounterEl.textContent = `Card ${currentIndex + 1} of ${visibleCards.length}`;
