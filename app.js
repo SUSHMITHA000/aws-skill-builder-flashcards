@@ -1,346 +1,144 @@
-// Storage Key for LocalStorage Persistence
-const STORAGE_KEY = "aws_skill_builder_mastered_ids_v1";
+const KEY = "aws_skill_builder_mastered_ids_v1";
+const THEME_KEY = "aws_skill_builder_theme";
+const $ = id => document.getElementById(id);
 
-// Load saved mastery state safely
-function loadMasteredIds() {
-    try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-            const parsed = JSON.parse(saved);
-            if (Array.isArray(parsed)) {
-                return new Set(parsed);
-            }
-        }
-    } catch (err) {
-        console.warn("Unable to read localStorage:", err);
-    }
-    return new Set();
+const load = (k, fb) => { try { const v = localStorage.getItem(k); return v === null ? fb : v; } catch { return fb; } };
+const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+
+function loadMastered() {
+  try { const a = JSON.parse(load(KEY, "[]")); return new Set(Array.isArray(a) ? a : []); }
+  catch { return new Set(); }
 }
 
-// Persist mastery state safely
-function saveMasteredIds(set) {
-    try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
-    } catch (err) {
-        console.warn("Unable to save to localStorage:", err);
-    }
-}
-
-// Application State
 let deck = [...FLASHCARDS_DATA];
-let masteredIds = loadMasteredIds();
-let selectedModule = "ALL";
-let hideMastered = false;
-let currentIndex = 0;
-let isFlipped = false;
-let resetConfirmPending = false;
-let resetConfirmTimeout = null;
+let mastered = loadMastered();
+let moduleSel = "ALL", hideMastered = false, idx = 0, flipped = false, resetPending = false, resetTimer, toastTimer;
 
-// DOM Elements
-const moduleSelectEl = document.getElementById('moduleSelect');
-const flashcardEl = document.getElementById('flashcard');
-const cardStageEl = document.getElementById('cardStage');
-const emptyStateEl = document.getElementById('emptyState');
-const navigationControlsEl = document.getElementById('navigationControls');
-const frontModuleBadgeEl = document.getElementById('frontModuleBadge');
-const backModuleLabelEl = document.getElementById('backModuleLabel');
-const frontTextEl = document.getElementById('frontText');
-const backTextEl = document.getElementById('backText');
-const cardCounterEl = document.getElementById('cardCounter');
-const masteredStatsEl = document.getElementById('masteredStats');
-const progressBarEl = document.getElementById('progressBar');
-const prevBtnEl = document.getElementById('prevBtn');
-const nextBtnEl = document.getElementById('nextBtn');
-const masterBtnEl = document.getElementById('masterBtn');
-const masterBtnTextEl = document.getElementById('masterBtnText');
-const masterIconEl = document.getElementById('masterIcon');
-const filterBtnEl = document.getElementById('filterBtn');
-const filterTextEl = document.getElementById('filterText');
-const filterDotEl = document.getElementById('filterDot');
-const resetBtnEl = document.getElementById('resetBtn');
-const resetBtnTextEl = document.getElementById('resetBtnText');
-const toastEl = document.getElementById('toast');
+const card = $("card");
 
-// Populate Module Dropdown dynamically from FLASHCARDS_DATA
-function populateModuleDropdown() {
-    const uniqueModules = [...new Set(FLASHCARDS_DATA.map(c => c.module))];
-    moduleSelectEl.innerHTML = `<option value="ALL">All Modules (${FLASHCARDS_DATA.length} cards)</option>`;
-    uniqueModules.forEach(mod => {
-        const count = FLASHCARDS_DATA.filter(c => c.module === mod).length;
-        const option = document.createElement('option');
-        option.value = mod;
-        option.textContent = `${mod} (${count})`;
-        moduleSelectEl.appendChild(option);
-    });
-    moduleSelectEl.value = selectedModule;
+const persist = () => save(KEY, JSON.stringify([...mastered]));
+const moduleCards = () => moduleSel === "ALL" ? deck : deck.filter(c => c.module === moduleSel);
+const visible = () => hideMastered ? moduleCards().filter(c => !mastered.has(c.id)) : moduleCards();
+
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
 }
 
-// Get cards matching the active module selection
-function getModuleCards() {
-    if (selectedModule === "ALL") {
-        return deck;
-    }
-    return deck.filter(card => card.module === selectedModule);
+function populateModules() {
+  const mods = [...new Set(FLASHCARDS_DATA.map(c => c.module))];
+  const sel = $("moduleSelect");
+  sel.innerHTML = `<option value="ALL">All modules (${FLASHCARDS_DATA.length})</option>` +
+    mods.map(m => `<option>${m} (${FLASHCARDS_DATA.filter(c => c.module === m).length})</option>`).join("");
+  // option values must equal module names
+  [...sel.options].slice(1).forEach((o, i) => o.value = mods[i]);
 }
 
-// Get visible cards after applying both Module and Hide Mastered filters
-function getVisibleCards() {
-    const moduleCards = getModuleCards();
-    if (hideMastered) {
-        return moduleCards.filter(card => !masteredIds.has(card.id));
-    }
-    return moduleCards;
+function render(animate) {
+  const mc = moduleCards(), list = visible();
+  const done = mc.filter(c => mastered.has(c.id)).length;
+  $("stats").textContent = `✓ ${done} / ${mc.length} mastered`;
+
+  const empty = list.length === 0;
+  $("empty").hidden = !empty;
+  $("stage").hidden = empty;
+  $("nav").hidden = empty;
+  if (empty) { $("counter").textContent = "0 cards"; $("bar").style.width = "100%"; return; }
+
+  idx = Math.max(0, Math.min(idx, list.length - 1));
+  const c = list[idx];
+  card.classList.toggle("flipped", flipped);
+  $("badge").textContent = c.module;
+  $("backModule").textContent = c.module;
+  $("front").textContent = c.front;
+  $("back").textContent = c.back;
+  $("counter").textContent = `Card ${idx + 1} of ${list.length}`;
+  $("bar").style.width = `${((idx + 1) / list.length) * 100}%`;
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").disabled = idx === list.length - 1;
+
+  const on = mastered.has(c.id);
+  $("masterBtn").classList.toggle("on", on);
+  $("masterBtn").setAttribute("aria-pressed", on);
+  $("masterIcon").textContent = on ? "✓" : "○";
+  $("masterText").textContent = on ? "Mastered" : "Mark mastered";
+
+  if (animate) { card.classList.remove("enter"); void card.offsetWidth; card.classList.add("enter"); }
 }
 
-// Show subtle toast message
-let toastTimeout;
-function showToast(message) {
-    toastEl.textContent = message;
-    toastEl.classList.remove('opacity-0');
-    clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => {
-        toastEl.classList.add('opacity-0');
-    }, 2200);
+const flip = () => { flipped = !flipped; card.classList.toggle("flipped", flipped); };
+function go(d) {
+  const n = idx + d;
+  if (n < 0 || n >= visible().length) return;
+  idx = n; flipped = false; render(true);
 }
-
-// Render UI based on current state
-function render(animate = false) {
-    const moduleCards = getModuleCards();
-    const visibleCards = getVisibleCards();
-    const moduleTotal = moduleCards.length;
-    const moduleMasteredCount = moduleCards.filter(c => masteredIds.has(c.id)).length;
-
-    // Update Mastered Stats for active module selection
-    masteredStatsEl.innerHTML = `
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
-            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-        </svg>
-        ${moduleMasteredCount} / ${moduleTotal} Mastered
-    `;
-
-    // Update Filter Toggle Button Appearance
-    if (hideMastered) {
-        filterTextEl.textContent = `Hide Mastered (On)`;
-        filterBtnEl.classList.add('bg-teal-900/50', 'text-teal-200', 'border-teal-400');
-        filterBtnEl.classList.remove('bg-[#161E2D]', 'text-slate-200', 'border-slate-600');
-        filterDotEl.classList.add('bg-amber-400');
-        filterDotEl.classList.remove('bg-teal-400');
-    } else {
-        filterTextEl.textContent = `Show All Cards`;
-        filterBtnEl.classList.remove('bg-teal-900/50', 'text-teal-200', 'border-teal-400');
-        filterBtnEl.classList.add('bg-[#161E2D]', 'text-slate-200', 'border-slate-600');
-        filterDotEl.classList.remove('bg-amber-400');
-        filterDotEl.classList.add('bg-teal-400');
-    }
-
-    // Handle Empty State if all cards in active module are mastered & hidden
-    if (visibleCards.length === 0) {
-        cardStageEl.classList.add('hidden');
-        navigationControlsEl.classList.add('hidden');
-        emptyStateEl.classList.remove('hidden');
-        cardCounterEl.textContent = `0 of 0 cards`;
-        progressBarEl.style.width = `100%`;
-        return;
-    } else {
-        cardStageEl.classList.remove('hidden');
-        navigationControlsEl.classList.remove('hidden');
-        emptyStateEl.classList.add('hidden');
-    }
-
-    // Clamp currentIndex safely
-    if (currentIndex >= visibleCards.length) {
-        currentIndex = visibleCards.length - 1;
-    }
-    if (currentIndex < 0) {
-        currentIndex = 0;
-    }
-
-    const currentCard = visibleCards[currentIndex];
-
-    // Sync flip visual state
-    flashcardEl.classList.toggle('is-flipped', isFlipped);
-
-    // Populate Card Content
-    frontModuleBadgeEl.textContent = currentCard.module;
-    backModuleLabelEl.textContent = currentCard.module;
-    frontTextEl.textContent = currentCard.front;
-    backTextEl.textContent = currentCard.back;
-
-    // Update Progress Bar & Counter
-    cardCounterEl.textContent = `Card ${currentIndex + 1} of ${visibleCards.length}`;
-    const progressPercent = ((currentIndex + 1) / visibleCards.length) * 100;
-    progressBarEl.style.width = `${progressPercent}%`;
-
-    // Update Prev/Next Button States
-    prevBtnEl.disabled = currentIndex === 0;
-    nextBtnEl.disabled = currentIndex === visibleCards.length - 1;
-
-    // Update Mastered Toggle Button Appearance
-    const isMastered = masteredIds.has(currentCard.id);
-    if (isMastered) {
-        masterBtnEl.classList.remove('bg-white', 'text-slate-700', 'border-slate-200');
-        masterBtnEl.classList.add('bg-teal-50', 'text-teal-800', 'border-teal-400');
-        masterIconEl.classList.remove('text-slate-400');
-        masterIconEl.classList.add('text-teal-600');
-        masterBtnTextEl.textContent = 'Mastered ✓';
-    } else {
-        masterBtnEl.classList.add('bg-white', 'text-slate-700', 'border-slate-200');
-        masterBtnEl.classList.remove('bg-teal-50', 'text-teal-800', 'border-teal-400');
-        masterIconEl.classList.add('text-slate-400');
-        masterIconEl.classList.remove('text-teal-600');
-        masterBtnTextEl.textContent = 'Mark as Mastered';
-    }
-
-    // Optional smooth entrance animation on card change
-    if (animate) {
-        cardStageEl.classList.remove('animate-card-enter');
-        void cardStageEl.offsetWidth; // trigger reflow
-        cardStageEl.classList.add('animate-card-enter');
-    }
-}
-
-// Actions
-function changeModule(newModule) {
-    selectedModule = newModule;
-    currentIndex = 0;
-    isFlipped = false;
-    render(true);
-}
-
-function flipCard() {
-    isFlipped = !isFlipped;
-    flashcardEl.classList.toggle('is-flipped', isFlipped);
-}
-
-function nextCard() {
-    const visibleCards = getVisibleCards();
-    if (currentIndex < visibleCards.length - 1) {
-        isFlipped = false;
-        currentIndex++;
-        render(true);
-    }
-}
-
-function prevCard() {
-    if (currentIndex > 0) {
-        isFlipped = false;
-        currentIndex--;
-        render(true);
-    }
-}
-
 function toggleMastered() {
-    const visibleCards = getVisibleCards();
-    if (visibleCards.length === 0) return;
+  const list = visible(); if (!list.length) return;
+  const id = list[idx].id;
+  if (mastered.has(id)) { mastered.delete(id); toast("Removed from mastered"); }
+  else { mastered.add(id); toast("Marked as mastered"); }
+  persist();
+  if (hideMastered) flipped = false;
+  render(hideMastered);
+}
+function shuffle() {
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  idx = 0; flipped = false; render(true); toast("Deck shuffled");
+}
+function setHide(v) { hideMastered = v; $("hideToggle").checked = v; idx = 0; flipped = false; render(true); }
 
-    const currentCard = visibleCards[currentIndex];
-    if (masteredIds.has(currentCard.id)) {
-        masteredIds.delete(currentCard.id);
-        saveMasteredIds(masteredIds);
-        showToast('Removed from mastered');
-        render(false);
-    } else {
-        masteredIds.add(currentCard.id);
-        saveMasteredIds(masteredIds);
-        showToast('Marked as mastered!');
-        if (hideMastered) {
-            isFlipped = false;
-            render(true);
-        } else {
-            render(false);
-        }
-    }
+function resetClick() {
+  const b = $("resetBtn");
+  if (!resetPending) {
+    resetPending = true; b.classList.add("confirm"); b.textContent = "Confirm reset?";
+    resetTimer = setTimeout(cancelReset, 3000);
+    return;
+  }
+  cancelReset();
+  mastered.clear(); persist(); setHide(false); toast("Progress cleared");
+}
+function cancelReset() {
+  clearTimeout(resetTimer); resetPending = false;
+  const b = $("resetBtn"); b.classList.remove("confirm"); b.textContent = "↺";
 }
 
-function toggleFilter() {
-    hideMastered = !hideMastered;
-    currentIndex = 0;
-    isFlipped = false;
-    render(true);
-}
+function setTheme(t) { document.documentElement.dataset.theme = t; save(THEME_KEY, t); }
+setTheme(load(THEME_KEY, matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
 
-function shuffleDeck() {
-    // Fisher-Yates shuffle on the underlying deck
-    for (let i = deck.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [deck[i], deck[j]] = [deck[j], deck[i]];
-    }
-    currentIndex = 0;
-    isFlipped = false;
-    render(true);
-    showToast('Deck shuffled!');
-}
+// Events
+card.addEventListener("click", flip);
+card.addEventListener("keydown", e => { if (e.code === "Space" || e.code === "Enter") { e.preventDefault(); flip(); } });
+$("prevBtn").onclick = () => go(-1);
+$("nextBtn").onclick = () => go(1);
+$("masterBtn").onclick = toggleMastered;
+$("shuffleBtn").onclick = shuffle;
+$("resetBtn").onclick = resetClick;
+$("showAllBtn").onclick = () => setHide(false);
+$("hideToggle").onchange = e => setHide(e.target.checked);
+$("themeBtn").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+$("moduleSelect").onchange = e => { moduleSel = e.target.value; idx = 0; flipped = false; render(true); };
 
-// Two-click confirmation for Reset Progress (avoids browser confirm() popups)
-function handleResetClick() {
-    if (!resetConfirmPending) {
-        resetConfirmPending = true;
-        resetBtnTextEl.textContent = "Confirm Reset?";
-        resetBtnEl.classList.add('bg-rose-950', 'border-rose-500', 'text-rose-200');
-        clearTimeout(resetConfirmTimeout);
-        resetConfirmTimeout = setTimeout(() => {
-            resetConfirmPending = false;
-            resetBtnTextEl.textContent = "Reset Progress";
-            resetBtnEl.classList.remove('bg-rose-950', 'border-rose-500', 'text-rose-200');
-        }, 3000);
-    } else {
-        clearTimeout(resetConfirmTimeout);
-        resetConfirmPending = false;
-        resetBtnTextEl.textContent = "Reset Progress";
-        resetBtnEl.classList.remove('bg-rose-950', 'border-rose-500', 'text-rose-200');
-        resetProgressNow();
-    }
-}
-
-function resetProgressNow() {
-    masteredIds.clear();
-    saveMasteredIds(masteredIds);
-    hideMastered = false;
-    currentIndex = 0;
-    isFlipped = false;
-    render(true);
-    showToast('Mastery progress cleared');
-}
-
-// Keyboard Shortcuts
-document.addEventListener('keydown', (e) => {
-    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
-
-    if (e.code === 'Space') {
-        e.preventDefault();
-        flipCard();
-    } else if (e.code === 'ArrowRight') {
-        e.preventDefault();
-        nextCard();
-    } else if (e.code === 'ArrowLeft') {
-        e.preventDefault();
-        prevCard();
-    } else if (e.key.toLowerCase() === 'm') {
-        e.preventDefault();
-        toggleMastered();
-    }
+document.addEventListener("keydown", e => {
+  if (["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName) || e.target === card || e.target.tagName === "BUTTON") {
+    if (e.target !== card || e.code !== "Space") { if (!["ArrowLeft","ArrowRight"].includes(e.code)) return; }
+  }
+  if (e.code === "Space" && e.target !== card) { e.preventDefault(); flip(); }
+  else if (e.code === "ArrowRight") { e.preventDefault(); go(1); }
+  else if (e.code === "ArrowLeft") { e.preventDefault(); go(-1); }
+  else if (e.key.toLowerCase() === "m") toggleMastered();
+  else if (e.key.toLowerCase() === "s") shuffle();
 });
 
-// Touch Swipe Support for Mobile
-let touchStartX = 0;
-let touchEndX = 0;
-
-cardStageEl.addEventListener('touchstart', (e) => {
-    touchStartX = e.changedTouches[0].screenX;
+// Swipe
+let sx = 0;
+$("stage").addEventListener("touchstart", e => sx = e.changedTouches[0].screenX, { passive: true });
+$("stage").addEventListener("touchend", e => {
+  const d = e.changedTouches[0].screenX - sx;
+  if (Math.abs(d) > 60) go(d < 0 ? 1 : -1);
 }, { passive: true });
 
-cardStageEl.addEventListener('touchend', (e) => {
-    touchEndX = e.changedTouches[0].screenX;
-    const swipeDistance = touchEndX - touchStartX;
-    if (Math.abs(swipeDistance) > 50) {
-        if (swipeDistance < 0) {
-            nextCard();
-        } else {
-            prevCard();
-        }
-    }
-}, { passive: true });
-
-// Initialize App
-populateModuleDropdown();
-render();
+populateModules();
+render(true);
