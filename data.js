@@ -101,5 +101,45 @@ const FLASHCARDS_DATA = [
         module: "Module 2: Key Benefits of the AWS Cloud",
         front: "Benefit 6: What does 'Go global in minutes' enable businesses to do?",
         back: "Businesses don't need to build their own international infrastructure to expand globally. Using AWS's global infrastructure, you can easily deploy applications and services across multiple geographic regions around the world in just minutes with lower latency for end users."
+    },
+
+
+    // --- Module 3: AWS Global Infrastructure ---
+    {
+        id: "m3-1",
+        module: "Module 3: AWS Global Infrastructure",
+        front: "What is the AWS Global Infrastructure?",
+        back: "Physical locations around the world that contain groups of data centers, organized into AWS Regions and Availability Zones (AZs) to deliver low-latency, fault-tolerant, and highly available cloud services."
+    },
+    {
+        id: "m3-2",
+        module: "Module 3: AWS Global Infrastructure",
+        front: "What is an AWS Region?",
+        back: "A physical geographic location around the world (such as Paris, Tokyo, São Paulo, Dublin, or Ohio) that contains a minimum of three physically separate Availability Zones (AZs) to keep resources close to customers."
+    },
+    {
+        id: "m3-3",
+        module: "Module 3: AWS Global Infrastructure",
+        front: "What is an Availability Zone (AZ)?",
+        back: "One or more discrete data centers within an AWS Region, each equipped with independent, redundant power, networking, and connectivity.\n• AZs are physically separated from one another so a single local disaster (like a power outage or flood) does not take down all AZs at once."
+    },
+    {
+        id: "m3-4",
+        module: "Module 3: AWS Global Infrastructure",
+        front: "What is the difference between High Availability and Fault Tolerance?",
+        back: "• High Availability: Ensuring applications stay accessible with minimal downtime—if one component fails, another picks up the slack so service keeps running.\n• Fault Tolerance: Designing a system to continue operating seamlessly even if multiple components fail—building resilience into every layer so no single failure brings down the system."
+    },
+    {
+        id: "m3-5",
+        module: "Module 3: AWS Global Infrastructure",
+        front: "How do you achieve high availability and fault tolerance using AZs?",
+        back: "Distribute your application resources across multiple Availability Zones (Multi-AZ). Because AZs are isolated with independent power and networking, if one AZ experiences an outage, your application continues operating without interruption."
+    },
+    {
+        id: "m3-6",
+        module: "Module 3: AWS Global Infrastructure",
+        front: "Why do some businesses operate across multiple AWS Regions?",
+        back: "For disaster recovery and business continuity—if an entire Region experiences a large-scale outage or disaster, operations can failover to another geographic Region."
     }
 ];
+
