@@ -57,5 +57,49 @@ const FLASHCARDS_DATA = [
         module: "Module 1: Cloud Computing Basics",
         front: "Hybrid Deployment: When is it ideal & what else counts as hybrid?",
         back: "Cloud-based resources and on-premises infrastructure work together.\n• Best for: Keeping regulated or legacy apps on-premises while using the cloud for advanced data processing and analytics.\n• Note: Multi-cloud deployments are also considered hybrid deployments."
+    },
+
+    // --- Module 2: Key Benefits of the AWS Cloud ---
+    {
+        id: "m2-1",
+        module: "Module 2: Key Benefits of the AWS Cloud",
+        front: "What are the six key benefits of the AWS Cloud?",
+        back: "1. Trade fixed expense for variable expense\n2. Benefit from massive economies of scale\n3. Stop guessing capacity\n4. Increase speed and agility\n5. Stop spending money running and maintaining data centers\n6. Go global in minutes"
+    },
+    {
+        id: "m2-2",
+        module: "Module 2: Key Benefits of the AWS Cloud",
+        front: "Benefit 1: How does 'Trade fixed expense for variable expense' work?",
+        back: "Instead of investing heavily in data centers and servers upfront before knowing how you'll use them, you pay only when you consume computing resources and pay only for how much you consume—aligning expenses with actual usage for greater financial flexibility."
+    },
+    {
+        id: "m2-3",
+        module: "Module 2: Key Benefits of the AWS Cloud",
+        front: "Benefit 2: What does 'Benefit from massive economies of scale' mean?",
+        back: "Because AWS aggregates usage from hundreds of thousands of customers across its vast global infrastructure, it achieves lower pay-as-you-go prices per unit—giving startups and small businesses access to advanced technologies once limited to large enterprises."
+    },
+    {
+        id: "m2-4",
+        module: "Module 2: Key Benefits of the AWS Cloud",
+        front: "Benefit 3: How does AWS help you 'Stop guessing capacity'?",
+        back: "Eliminate guessing on infrastructure capacity needs before deploying an application. You can dynamically scale AWS Cloud resources up or down based on real-time demand, achieving optimal performance without over-provisioning (wasting money) or under-provisioning (hurting performance)."
+    },
+    {
+        id: "m2-5",
+        module: "Module 2: Key Benefits of the AWS Cloud",
+        front: "Benefit 4: How does the cloud 'Increase speed and agility'?",
+        back: "New IT resources are only a click away, reducing the time to make resources available to developers from weeks to minutes. Businesses can rapidly deploy applications, accelerate time to market, and respond faster to changing market conditions."
+    },
+    {
+        id: "m2-6",
+        module: "Module 2: Key Benefits of the AWS Cloud",
+        front: "Benefit 5: Why 'Stop spending money running and maintaining data centers'?",
+        back: "AWS eliminates the need to invest time and money in physical data centers, utilities, racking, stacking, and ongoing server maintenance—allowing you to reallocate resources to strategic business initiatives and customer differentiation."
+    },
+    {
+        id: "m2-7",
+        module: "Module 2: Key Benefits of the AWS Cloud",
+        front: "Benefit 6: What does 'Go global in minutes' enable businesses to do?",
+        back: "Businesses don't need to build their own international infrastructure to expand globally. Using AWS's global infrastructure, you can easily deploy applications and services across multiple geographic regions around the world in just minutes with lower latency for end users."
     }
 ];
