@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Skill Builder Flashcards</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top left, #f8fafc, #f1f5f9 50%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+
+        /* 3D Flip Card Styles */
+        .perspective-container {
+            perspective: 1200px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+
+        .card-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Subtle card entrance animation when switching cards */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px) scale(0.99);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .animate-card-enter {
+            animation: slideIn 0.25s ease-out forwards;
+        }
+
+        /* Custom scrollbar for long card content */
+        .card-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .card-scroll::-webkit-scrollbar-thumb {
+            background-color: rgba(148, 163, 184, 0.4);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col items-center justify-between p-4 sm:p-6 md:p-8 selection:bg-amber-200 selection:text-slate-900">
+
+    <!-- Header & Controls Bar -->
+    <header class="w-full max-w-3xl flex flex-col gap-4">
+        <div class="bg-[#232F3E] text-white px-5 py-4 rounded-2xl shadow-lg border border-slate-700/80 flex flex-col gap-4">
+            <!-- Top Row: Brand & Primary Actions -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FF9900] to-amber-600 flex items-center justify-center text-[#232F3E] shadow-md shadow-amber-500/20 shrink-0">
+                        <!-- Cloud Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold text-white tracking-tight">AWS Skill Builder Flashcards</h1>
+                        <p class="text-xs sm:text-sm text-slate-300 font-medium">Cumulative Course Study Deck</p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons: Shuffle & Reset -->
+                <div class="flex items-center gap-2">
+                    <button onclick="shuffleDeck()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/90 text-slate-200 border border-slate-600 hover:border-[#FF9900] hover:text-[#FF9900] transition-all cursor-pointer active:scale-95" title="Shuffle active deck">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        <span>Shuffle</span>
+                    </button>
+
+                    <button id="resetBtn" onclick="handleResetClick()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/90 text-slate-300 border border-slate-600 hover:border-rose-400 hover:text-rose-300 transition-all cursor-pointer active:scale-95" title="Clear saved mastery progress">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                        <span id="resetBtnText">Reset Progress</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Second Row: Module Dropdown & Mastery Filter -->
+            <div class="pt-3 border-t border-slate-700/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <!-- Module Selector Dropdown -->
+                <div class="flex-1 flex items-center gap-2">
+                    <label for="moduleSelect" class="text-xs font-semibold uppercase tracking-wider text-slate-400 shrink-0">Module:</label>
+                    <div class="relative w-full">
+                        <select id="moduleSelect" onchange="changeModule(this.value)" class="w-full appearance-none bg-[#161E2D] text-white text-xs sm:text-sm font-medium pl-3.5 pr-9 py-2 rounded-xl border border-slate-600 focus:outline-none focus:border-[#FF9900] transition-colors cursor-pointer">
+                            <!-- Populated dynamically from FLASHCARDS_DATA -->
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-slate-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Show All / Hide Mastered Toggle -->
+                <button id="filterBtn" onclick="toggleFilter()" class="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer bg-[#161E2D] text-slate-200 border-slate-600 hover:border-teal-400 shrink-0">
+                    <span id="filterDot" class="w-2 h-2 rounded-full bg-teal-400"></span>
+                    <span id="filterText">Show All Cards</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="w-full px-1">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-600 mb-2">
+                <span id="cardCounter">Card 1 of 9</span>
+                <span id="masteredStats" class="text-teal-700 flex items-center gap-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                    </svg>
+                    0 / 9 Mastered
+                </span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                <div id="progressBar" class="h-full bg-gradient-to-r from-[#FF9900] to-teal-500 rounded-full transition-all duration-300" style="width: 11.11%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Flashcard Stage -->
+    <main class="w-full max-w-3xl my-6 flex-1 flex flex-col items-center justify-center">
+        
+        <!-- Empty State (Shown when all cards in active module are mastered and Hide Mastered is active) -->
+        <div id="emptyState" class="hidden w-full bg-white rounded-3xl p-8 sm:p-12 text-center shadow-xl border border-slate-200/80 animate-card-enter">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center border border-teal-100">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-900 mb-2">All Cards Mastered! 🎉</h2>
+            <p class="text-slate-600 max-w-md mx-auto mb-6">You've mastered every card in this selection. Switch back to showing all cards or reset your progress to practice again.</p>
+            <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="toggleFilter()" class="px-5 py-2.5 rounded-xl font-semibold bg-[#232F3E] text-white hover:bg-slate-800 transition cursor-pointer shadow-sm">
+                    Show All Cards
+                </button>
+                <button onclick="resetProgressNow()" class="px-5 py-2.5 rounded-xl font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                    Reset Progress
+                </button>
+            </div>
+        </div>
+
+        <!-- 3D Card Container -->
+        <div id="cardStage" class="w-full perspective-container">
+            <div id="flashcard" onclick="flipCard()" class="card-inner w-full h-[340px] sm:h-[390px] md:h-[420px] cursor-pointer select-none">
+                
+                <!-- FRONT FACE -->
+                <div class="card-face bg-white border border-slate-200/90 p-6 sm:p-10 flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="frontModuleBadge" class="px-3 py-1 rounded-full text-xs font-semibold tracking-wide bg-amber-50 text-amber-800 border border-amber-200/80 truncate max-w-[70%]">
+                            Module 1: Cloud Computing Basics
+                        </span>
+                        <span class="text-xs font-medium text-slate-400 flex items-center gap-1 shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            Click or Space
+                        </span>
+                    </div>
+
+                    <div class="my-auto py-4 overflow-y-auto card-scroll text-center">
+                        <h2 id="frontText" class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 leading-snug">
+                            What is the four-part definition of cloud computing?
+                        </h2>
+                    </div>
+
+                    <div class="flex items-center justify-center text-xs text-slate-400 font-semibold uppercase tracking-wider">
+                        Question
+                    </div>
+                </div>
+
+                <!-- BACK FACE -->
+                <div class="card-face card-back bg-gradient-to-br from-[#232F3E] via-[#1B2532] to-[#0F172A] text-white border border-slate-700 p-6 sm:p-10 flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-teal-500/20 text-teal-300 border border-teal-400/30">
+                            Answer
+                        </span>
+                        <span class="text-xs font-medium text-slate-400 flex items-center gap-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            Flip back
+                        </span>
+                    </div>
+
+                    <div class="my-auto py-4 overflow-y-auto card-scroll text-center">
+                        <p id="backText" class="text-lg sm:text-xl md:text-2xl font-medium text-slate-100 leading-relaxed whitespace-pre-line">
+                            On-demand delivery of IT resources over the internet with pay-as-you-go pricing.
+                        </p>
+                    </div>
+
+                    <div id="backModuleLabel" class="flex items-center justify-center text-xs text-slate-400 font-medium truncate">
+                        Module 1: Cloud Computing Basics
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Controls & Keyboard Shortcuts -->
+    <footer class="w-full max-w-3xl flex flex-col items-center gap-4">
+        <div id="navigationControls" class="w-full flex flex-wrap items-center justify-between gap-3">
+            <!-- Previous Button -->
+            <button id="prevBtn" onclick="prevCard()" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-3 rounded-2xl font-semibold text-sm bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 hover:border-slate-300 disabled:opacity-40 disabled:pointer-events-none transition-all shadow-xs cursor-pointer active:scale-95">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+                <span>Previous</span>
+            </button>
+
+            <!-- Flip Button (Helpful on mobile & desktop) -->
+            <button onclick="flipCard()" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-3 rounded-2xl font-semibold text-sm bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-all shadow-xs cursor-pointer active:scale-95">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>Flip</span>
+            </button>
+
+            <!-- Mark as Mastered Toggle -->
+            <button id="masterBtn" onclick="toggleMastered()" class="order-first sm:order-none w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-2xl font-semibold text-sm border transition-all shadow-xs cursor-pointer active:scale-95 bg-white text-slate-700 border-slate-200 hover:border-teal-500 hover:text-teal-700">
+                <svg id="masterIcon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-400 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span id="masterBtnText">Mark as Mastered</span>
+            </button>
+
+            <!-- Next Button -->
+            <button id="nextBtn" onclick="nextCard()" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-3 rounded-2xl font-semibold text-sm bg-[#232F3E] text-white hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none transition-all shadow-md shadow-slate-900/15 cursor-pointer active:scale-95">
+                <span>Next</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Subtle Keyboard Hint -->
+        <div class="hidden sm:flex items-center gap-4 text-xs text-slate-500 font-medium">
+            <span class="flex items-center gap-1.5"><kbd class="px-2 py-0.5 bg-white border border-slate-200 rounded-md text-slate-700 shadow-2xs">Space</kbd> Flip</span>
+            <span class="flex items-center gap-1.5"><kbd class="px-2 py-0.5 bg-white border border-slate-200 rounded-md text-slate-700 shadow-2xs">←</kbd> <kbd class="px-2 py-0.5 bg-white border border-slate-200 rounded-md text-slate-700 shadow-2xs">→</kbd> Navigate</span>
+            <span class="flex items-center gap-1.5"><kbd class="px-2 py-0.5 bg-white border border-slate-200 rounded-md text-slate-700 shadow-2xs">M</kbd> Toggle Mastered</span>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-[#232F3E] text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg border border-slate-700 opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+        Notification
+    </div>
+
+    <script>
+        // =========================================================================
+        // FLASHCARDS DATA STORE
+        // Add new modules below by appending objects with { id, module, front, back }
+        // =========================================================================
+        const FLASHCARDS_DATA = [
+            // --- Module 1: Cloud Computing Basics ---
+            {
+                id: "m1-1",
+                module: "Module 1: Cloud Computing Basics",
+                front: "What is the four-part definition of cloud computing?",
+                back: "On-demand delivery of IT resources over the internet with pay-as-you-go pricing."
+            },
+            {
+                id: "m1-2",
+                module: "Module 1: Cloud Computing Basics",
+                front: "In cloud computing, what does 'on-demand delivery' mean?",
+                back: "Customers can access computing resources (such as storage or compute power) within seconds and as needed, scaling usage up or down based on current requirements without lengthy provisioning processes."
+            },
+            {
+                id: "m1-3",
+                module: "Module 1: Cloud Computing Basics",
+                front: "What are examples of 'IT resources' available in cloud computing?",
+                back: "Servers, storage solutions, databases, networking components, and artificial intelligence and machine learning (AI/ML) tools used to build, deploy, and manage applications and services."
+            },
+            {
+                id: "m1-4",
+                module: "Module 1: Cloud Computing Basics",
+                front: "What is the significance of delivering cloud resources 'over the internet'?",
+                back: "The internet acts as a conduit allowing users to access and use IT resources remotely through web-based services from anywhere in the world, rather than maintaining local hardware or software."
+            },
+            {
+                id: "m1-5",
+                module: "Module 1: Cloud Computing Basics",
+                front: "How does 'pay-as-you-go pricing' work in cloud computing?",
+                back: "It is a usage-based model where users pay only for the resources they actually consume instead of committing to fixed, long-term contracts—providing cost efficiency and financial flexibility."
+            },
+            {
+                id: "m1-6",
+                module: "Module 1: Cloud Computing Basics",
+                front: "What are the three main cloud deployment types?",
+                back: "1. Cloud-based deployment\n2. On-premises deployment\n3. Hybrid deployment"
+            },
+            {
+                id: "m1-7",
+                module: "Module 1: Cloud Computing Basics",
+                front: "What is cloud-based deployment?",
+                back: "Deploying and running all parts of an application or IT resources directly in the cloud."
+            },
+            {
+                id: "m1-8",
+                module: "Module 1: Cloud Computing Basics",
+                front: "What is on-premises deployment?",
+                back: "Deploying IT resources locally on an organization's own physical infrastructure (also known as a private cloud)."
+            },
+            {
+                id: "m1-9",
+                module: "Module 1: Cloud Computing Basics",
+                front: "What is hybrid deployment?",
+                back: "Connecting cloud-based resources with local, on-premises infrastructure."
+            }
+        ];
+
+        // Storage Key for LocalStorage Persistence
+        const STORAGE_KEY = "aws_skill_builder_mastered_ids_v1";
+
+        // Load saved mastery state safely
+        function loadMasteredIds() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) {
+                        return new Set(parsed);
+                    }
+                }
+            } catch (err) {
+                console.warn("Unable to read localStorage:", err);
+            }
+            return new Set();
+        }
+
+        // Persist mastery state safely
+        function saveMasteredIds(set) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
+            } catch (err) {
+                console.warn("Unable to save to localStorage:", err);
+            }
+        }
+
+        // Application State
+        let deck = [...FLASHCARDS_DATA];
+        let masteredIds = loadMasteredIds();
+        let selectedModule = "ALL";
+        let hideMastered = false;
+        let currentIndex = 0;
+        let isFlipped = false;
+        let resetConfirmPending = false;
+        let resetConfirmTimeout = null;
+
+        // DOM Elements
+        const moduleSelectEl = document.getElementById('moduleSelect');
+        const flashcardEl = document.getElementById('flashcard');
+        const cardStageEl = document.getElementById('cardStage');
+        const emptyStateEl = document.getElementById('emptyState');
+        const navigationControlsEl = document.getElementById('navigationControls');
+        const frontModuleBadgeEl = document.getElementById('frontModuleBadge');
+        const backModuleLabelEl = document.getElementById('backModuleLabel');
+        const frontTextEl = document.getElementById('frontText');
+        const backTextEl = document.getElementById('backText');
+        const cardCounterEl = document.getElementById('cardCounter');
+        const masteredStatsEl = document.getElementById('masteredStats');
+        const progressBarEl = document.getElementById('progressBar');
+        const prevBtnEl = document.getElementById('prevBtn');
+        const nextBtnEl = document.getElementById('nextBtn');
+        const masterBtnEl = document.getElementById('masterBtn');
+        const masterBtnTextEl = document.getElementById('masterBtnText');
+        const masterIconEl = document.getElementById('masterIcon');
+        const filterBtnEl = document.getElementById('filterBtn');
+        const filterTextEl = document.getElementById('filterText');
+        const filterDotEl = document.getElementById('filterDot');
+        const resetBtnEl = document.getElementById('resetBtn');
+        const resetBtnTextEl = document.getElementById('resetBtnText');
+        const toastEl = document.getElementById('toast');
+
+        // Populate Module Dropdown dynamically from FLASHCARDS_DATA
+        function populateModuleDropdown() {
+            const uniqueModules = [...new Set(FLASHCARDS_DATA.map(c => c.module))];
+            moduleSelectEl.innerHTML = `<option value="ALL">All Modules (${FLASHCARDS_DATA.length} cards)</option>`;
+            uniqueModules.forEach(mod => {
+                const count = FLASHCARDS_DATA.filter(c => c.module === mod).length;
+                const option = document.createElement('option');
+                option.value = mod;
+                option.textContent = `${mod} (${count})`;
+                moduleSelectEl.appendChild(option);
+            });
+            moduleSelectEl.value = selectedModule;
+        }
+
+        // Get cards matching the active module selection
+        function getModuleCards() {
+            if (selectedModule === "ALL") {
+                return deck;
+            }
+            return deck.filter(card => card.module === selectedModule);
+        }
+
+        // Get visible cards after applying both Module and Hide Mastered filters
+        function getVisibleCards() {
+            const moduleCards = getModuleCards();
+            if (hideMastered) {
+                return moduleCards.filter(card => !masteredIds.has(card.id));
+            }
+            return moduleCards;
+        }
+
+        // Show subtle toast message
+        let toastTimeout;
+        function showToast(message) {
+            toastEl.textContent = message;
+            toastEl.classList.remove('opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastEl.classList.add('opacity-0');
+            }, 2200);
+        }
+
+        // Render UI based on current state
+        function render(animate = false) {
+            const moduleCards = getModuleCards();
+            const visibleCards = getVisibleCards();
+            const moduleTotal = moduleCards.length;
+            const moduleMasteredCount = moduleCards.filter(c => masteredIds.has(c.id)).length;
+
+            // Update Mastered Stats for active module selection
+            masteredStatsEl.innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+                ${moduleMasteredCount} / ${moduleTotal} Mastered
+            `;
+
+            // Update Filter Toggle Button Appearance
+            if (hideMastered) {
+                filterTextEl.textContent = `Hide Mastered (On)`;
+                filterBtnEl.classList.add('bg-teal-900/50', 'text-teal-200', 'border-teal-400');
+                filterBtnEl.classList.remove('bg-[#161E2D]', 'text-slate-200', 'border-slate-600');
+                filterDotEl.classList.add('bg-amber-400');
+                filterDotEl.classList.remove('bg-teal-400');
+            } else {
+                filterTextEl.textContent = `Show All Cards`;
+                filterBtnEl.classList.remove('bg-teal-900/50', 'text-teal-200', 'border-teal-400');
+                filterBtnEl.classList.add('bg-[#161E2D]', 'text-slate-200', 'border-slate-600');
+                filterDotEl.classList.remove('bg-amber-400');
+                filterDotEl.classList.add('bg-teal-400');
+            }
+
+            // Handle Empty State if all cards in active module are mastered & hidden
+            if (visibleCards.length === 0) {
+                cardStageEl.classList.add('hidden');
+                navigationControlsEl.classList.add('hidden');
+                emptyStateEl.classList.remove('hidden');
+                cardCounterEl.textContent = `0 of 0 cards`;
+                progressBarEl.style.width = `100%`;
+                return;
+            } else {
+                cardStageEl.classList.remove('hidden');
+                navigationControlsEl.classList.remove('hidden');
+                emptyStateEl.classList.add('hidden');
+            }
+
+            // Clamp currentIndex safely
+            if (currentIndex >= visibleCards.length) {
+                currentIndex = visibleCards.length - 1;
+            }
+            if (currentIndex < 0) {
+                currentIndex = 0;
+            }
+
+            const currentCard = visibleCards[currentIndex];
+
+            // Sync flip visual state
+            flashcardEl.classList.toggle('is-flipped', isFlipped);
+
+            // Populate Card Content
+            frontModuleBadgeEl.textContent = currentCard.module;
+            backModuleLabelEl.textContent = currentCard.module;
+            frontTextEl.textContent = currentCard.front;
+            backTextEl.textContent = currentCard.back;
+
+            // Update Progress Bar & Counter
+            cardCounterEl.textContent = `Card ${currentIndex + 1} of ${visibleCards.length}`;
+            const progressPercent = ((currentIndex + 1) / visibleCards.length) * 100;
+            progressBarEl.style.width = `${progressPercent}%`;
+
+            // Update Prev/Next Button States
+            prevBtnEl.disabled = currentIndex === 0;
+            nextBtnEl.disabled = currentIndex === visibleCards.length - 1;
+
+            // Update Mastered Toggle Button Appearance
+            const isMastered = masteredIds.has(currentCard.id);
+            if (isMastered) {
+                masterBtnEl.classList.remove('bg-white', 'text-slate-700', 'border-slate-200');
+                masterBtnEl.classList.add('bg-teal-50', 'text-teal-800', 'border-teal-400');
+                masterIconEl.classList.remove('text-slate-400');
+                masterIconEl.classList.add('text-teal-600');
+                masterBtnTextEl.textContent = 'Mastered ✓';
+            } else {
+                masterBtnEl.classList.add('bg-white', 'text-slate-700', 'border-slate-200');
+                masterBtnEl.classList.remove('bg-teal-50', 'text-teal-800', 'border-teal-400');
+                masterIconEl.classList.add('text-slate-400');
+                masterIconEl.classList.remove('text-teal-600');
+                masterBtnTextEl.textContent = 'Mark as Mastered';
+            }
+
+            // Optional smooth entrance animation on card change
+            if (animate) {
+                cardStageEl.classList.remove('animate-card-enter');
+                void cardStageEl.offsetWidth; // trigger reflow
+                cardStageEl.classList.add('animate-card-enter');
+            }
+        }
+
+        // Actions
+        function changeModule(newModule) {
+            selectedModule = newModule;
+            currentIndex = 0;
+            isFlipped = false;
+            render(true);
+        }
+
+        function flipCard() {
+            isFlipped = !isFlipped;
+            flashcardEl.classList.toggle('is-flipped', isFlipped);
+        }
+
+        function nextCard() {
+            const visibleCards = getVisibleCards();
+            if (currentIndex < visibleCards.length - 1) {
+                isFlipped = false;
+                currentIndex++;
+                render(true);
+            }
+        }
+
+        function prevCard() {
+            if (currentIndex > 0) {
+                isFlipped = false;
+                currentIndex--;
+                render(true);
+            }
+        }
+
+        function toggleMastered() {
+            const visibleCards = getVisibleCards();
+            if (visibleCards.length === 0) return;
+
+            const currentCard = visibleCards[currentIndex];
+            if (masteredIds.has(currentCard.id)) {
+                masteredIds.delete(currentCard.id);
+                saveMasteredIds(masteredIds);
+                showToast('Removed from mastered');
+                render(false);
+            } else {
+                masteredIds.add(currentCard.id);
+                saveMasteredIds(masteredIds);
+                showToast('Marked as mastered!');
+                if (hideMastered) {
+                    isFlipped = false;
+                    render(true);
+                } else {
+                    render(false);
+                }
+            }
+        }
+
+        function toggleFilter() {
+            hideMastered = !hideMastered;
+            currentIndex = 0;
+            isFlipped = false;
+            render(true);
+        }
+
+        function shuffleDeck() {
+            // Fisher-Yates shuffle on the underlying deck
+            for (let i = deck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [deck[i], deck[j]] = [deck[j], deck[i]];
+            }
+            currentIndex = 0;
+            isFlipped = false;
+            render(true);
+            showToast('Deck shuffled!');
+        }
+
+        // Two-click confirmation for Reset Progress (avoids browser confirm() popups)
+        function handleResetClick() {
+            if (!resetConfirmPending) {
+                resetConfirmPending = true;
+                resetBtnTextEl.textContent = "Confirm Reset?";
+                resetBtnEl.classList.add('bg-rose-950', 'border-rose-500', 'text-rose-200');
+                clearTimeout(resetConfirmTimeout);
+                resetConfirmTimeout = setTimeout(() => {
+                    resetConfirmPending = false;
+                    resetBtnTextEl.textContent = "Reset Progress";
+                    resetBtnEl.classList.remove('bg-rose-950', 'border-rose-500', 'text-rose-200');
+                }, 3000);
+            } else {
+                clearTimeout(resetConfirmTimeout);
+                resetConfirmPending = false;
+                resetBtnTextEl.textContent = "Reset Progress";
+                resetBtnEl.classList.remove('bg-rose-950', 'border-rose-500', 'text-rose-200');
+                resetProgressNow();
+            }
+        }
+
+        function resetProgressNow() {
+            masteredIds.clear();
+            saveMasteredIds(masteredIds);
+            hideMastered = false;
+            currentIndex = 0;
+            isFlipped = false;
+            render(true);
+            showToast('Mastery progress cleared');
+        }
+
+        // Keyboard Shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+
+            if (e.code === 'Space') {
+                e.preventDefault();
+                flipCard();
+            } else if (e.code === 'ArrowRight') {
+                e.preventDefault();
+                nextCard();
+            } else if (e.code === 'ArrowLeft') {
+                e.preventDefault();
+                prevCard();
+            } else if (e.key.toLowerCase() === 'm') {
+                e.preventDefault();
+                toggleMastered();
+            }
+        });
+
+        // Touch Swipe Support for Mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        cardStageEl.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        cardStageEl.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const swipeDistance = touchEndX - touchStartX;
+            if (Math.abs(swipeDistance) > 50) {
+                if (swipeDistance < 0) {
+                    nextCard();
+                } else {
+                    prevCard();
+                }
+            }
+        }, { passive: true });
+
+        // Initialize App
+        populateModuleDropdown();
+        render();
+    </script>
+</body>
+</html>
