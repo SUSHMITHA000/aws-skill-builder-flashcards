@@ -140,6 +140,46 @@ const FLASHCARDS_DATA = [
         module: "Module 3: AWS Global Infrastructure",
         front: "Why do some businesses operate across multiple AWS Regions?",
         back: "For disaster recovery and business continuity—if an entire Region experiences a large-scale outage or disaster, operations can failover to another geographic Region."
+    },
+
+
+    // --- Module 4: AWS Shared Responsibility Model ---
+    {
+        id: "m4-1",
+        module: "Module 4: AWS Shared Responsibility Model",
+        front: "What is the core rule of the AWS Shared Responsibility Model?",
+        back: "• AWS is responsible for security OF the cloud.\n• The customer is responsible for security IN the cloud.\n(Like a homebuilder building strong walls and locks, while the homeowner locks the doors.)"
+    },
+    {
+        id: "m4-2",
+        module: "Module 4: AWS Shared Responsibility Model",
+        front: "What is AWS responsible for ('Security OF the cloud')?",
+        back: "Protecting the global infrastructure that runs all AWS Cloud services:\n• Hardware and physical facilities (Regions, AZs, Edge Locations, physical access controls)\n• Underlying software and hypervisor virtualization layer for compute, storage, database, and networking"
+    },
+    {
+        id: "m4-3",
+        module: "Module 4: AWS Shared Responsibility Model",
+        front: "What is the customer ALWAYS responsible for ('Security IN the cloud')?",
+        back: "• Customer Data: Deciding which data to store on AWS and granting, managing, or revoking access to it\n• Client-side Data Encryption: Encrypting data before sending it to AWS and managing encryption keys (AWS has no back door into your systems)"
+    },
+    {
+        id: "m4-4",
+        module: "Module 4: AWS Shared Responsibility Model",
+        front: "Which security responsibilities vary by service ('Shared / Customer or AWS responsibility')?",
+        back: "Depending on the AWS service used, responsibility shifts between AWS and the customer for:\n• Server-side data encryption\n• Network traffic protection\n• Platform, applications, and Identity & Access Management (IAM)\n• Operating system patching, network, and firewall configuration"
+    },
+    {
+        id: "m4-5",
+        module: "Module 4: AWS Shared Responsibility Model",
+        front: "Who is responsible for patching the guest Operating System (OS) on AWS?",
+        back: "The customer (when managing their own OS, such as on virtual servers). AWS does not have a back door or login credentials to your OS—AWS may notify you of vulnerabilities, but you must deploy OS patches and secure your applications."
+    },
+    {
+        id: "m4-6",
+        module: "Module 4: AWS Shared Responsibility Model",
+        front: "Why is encrypting your data important even if access controls are configured?",
+        back: "If access permissions are ever accidentally left open, encryption ensures anyone who reaches the data only sees unreadable, encrypted content."
     }
 ];
+
 
