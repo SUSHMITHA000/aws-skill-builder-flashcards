@@ -970,7 +970,136 @@ const FLASHCARDS_DATA = [
             </g>
             <text x="230" y="104" fill="#86efac" font-size="9" text-anchor="middle">AMI Repeatability eliminates configuration drift across environments</text>
         </svg>`
+    },
+
+
+
+    // --- Concept 5: Amazon EC2 Pricing ---
+    {
+        id: "m2-c5-1",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 5: Amazon EC2 Pricing",
+        front: "What are the 6 Amazon EC2 pricing options?",
+        back: "1. On-Demand Instances: Pay per hour/second with no commitments.\n2. Savings Plans: Save up to 72% with a 1- or 3-year $/hr spend commitment.\n3. Reserved Instances (RIs): Save up to 75% with a 1- or 3-year commitment for steady-state workloads.\n4. Spot Instances: Save up to 90% on spare EC2 capacity (can be interrupted with a 2-minute warning).\n5. Dedicated Hosts: Entire physical server reserved exclusively for your use.\n6. Dedicated Instances: Instances running on hardware dedicated solely to your account.",
+        visual: `<svg viewBox="0 0 460 135" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="135" rx="8" fill="#0f172a"/>
+            <g fill="#1e293b" stroke="#38bdf8" stroke-width="1.3">
+                <rect x="14" y="14" width="136" height="48" rx="7"/>
+                <rect x="162" y="14" width="136" height="48" rx="7" stroke="#2dd4bf"/>
+                <rect x="310" y="14" width="136" height="48" rx="7" stroke="#4ade80"/>
+                <rect x="14" y="72" width="136" height="48" rx="7" stroke="#ff9900"/>
+                <rect x="162" y="72" width="136" height="48" rx="7" stroke="#818cf8"/>
+                <rect x="310" y="72" width="136" height="48" rx="7" stroke="#f472b6"/>
+            </g>
+            <g fill="#fff" font-size="10" text-anchor="middle" font-weight="bold">
+                <text x="82" y="34">On-Demand</text>
+                <text x="230" y="34">Reserved Instances</text>
+                <text x="378" y="34">Spot Instances</text>
+                <text x="82" y="92">Savings Plans</text>
+                <text x="230" y="92">Dedicated Hosts</text>
+                <text x="378" y="92">Dedicated Instances</text>
+            </g>
+            <g fill="#94a3b8" font-size="8.5" text-anchor="middle">
+                <text x="82" y="49">Pay-as-you-go (0% commit)</text>
+                <text x="230" y="49">Up to 75% off (1 or 3 yr)</text>
+                <text x="378" y="49">Up to 90% off (Spare)</text>
+                <text x="82" y="107">Up to 72% off ($/hr commit)</text>
+                <text x="230" y="107">Full physical server</text>
+                <text x="378" y="107">Single-tenant hardware</text>
+            </g>
+        </svg>`
+    },
+    {
+        id: "m2-c5-2",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 5: Amazon EC2 Pricing",
+        front: "On-Demand Instances: How are you billed and when are they best used?",
+        back: "• Billing: Pay only for the duration your instance runs (billed per hour or per second depending on instance type and OS) with no upfront payments or long-term commitments.\n• Best Use Cases: Getting started on AWS, testing and developing workloads, short-term spiky/unpredictable workloads, and establishing an average usage baseline."
+    },
+    {
+        id: "m2-c5-3",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 5: Amazon EC2 Pricing",
+        front: "Savings Plans: How do they work, what services do they cover, and how much can you save?",
+        back: "• Savings & Term: Save up to 72% off On-Demand rates by committing to a consistent amount of compute usage (measured in $/hour) over a 1-year or 3-year term.\n• Flexibility: Applies automatically across EC2 (regardless of instance family, size, OS, tenancy, or AWS Region) as well as AWS Fargate, AWS Lambda, and Amazon SageMaker AI.\n• Payment Options: All upfront, Partial upfront, or No upfront.",
+        visual: `<div class="w-full max-w-md flex justify-center pt-1">
+            <a href="https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-300 hover:bg-amber-500/25 text-xs font-medium transition">
+                AWS Docs: What are Savings Plans? ↗
+            </a>
+        </div>`
+    },
+    {
+        id: "m2-c5-4",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 5: Amazon EC2 Pricing",
+        front: "Reserved Instances (RIs): When should you use them and what are the 3 payment options?",
+        back: "• Best Use Cases: Steady-state workloads or applications with predictable usage.\n• Savings & Term: Up to 75% discount compared to On-Demand when committing to a 1-year or 3-year term.\n• 3 Payment Options:\n  1. All upfront (pay in full at commitment)\n  2. Partial upfront (pay a portion upfront, remainder over the term)\n  3. No upfront (pay nothing at the start)"
+    },
+    {
+        id: "m2-c5-5",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 5: Amazon EC2 Pricing",
+        front: "How does 'Reserved Instance (RI) Flexibility' work?",
+        back: "When you purchase a Regional RI, AWS automatically applies the discount across:\n• Instance Sizes: Applies to other instance sizes within the same instance family based on instance size footprint.\n• Multiple Availability Zones: Applies across multiple AZs within the Region for enhanced resource distribution and fault tolerance.",
+        visual: `<div class="w-full max-w-md flex justify-center pt-1">
+            <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/apply_ri.html" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-teal-500/15 border border-teal-400/40 text-teal-300 hover:bg-teal-500/25 text-xs font-medium transition">
+                AWS Docs: How Reserved Instance Discounts Apply ↗
+            </a>
+        </div>`
+    },
+    {
+        id: "m2-c5-6",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 5: Amazon EC2 Pricing",
+        front: "Spot Instances: How much can you save and what is the main trade-off?",
+        back: "• Savings: Up to 90% off On-Demand prices by using spare AWS EC2 capacity.\n• Trade-off (Interruption): AWS can reclaim the instance at any time when capacity is needed—giving you a 2-minute warning to save your progress and resume later.\n• Best Use Cases: Fault-tolerant, flexible, or stateless workloads that can handle interruptions (e.g., batch jobs, data analysis, background processing)."
+    },
+    {
+        id: "m2-c5-7",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 5: Amazon EC2 Pricing",
+        front: "What is the key difference between Dedicated Hosts and Dedicated Instances?",
+        back: "• Dedicated Hosts: Reserves an ENTIRE physical server for your exclusive use. Gives full visibility and control over instance placement and resource allocation—ideal for strict compliance or per-socket/per-core software licensing (e.g., Windows Server, SQL Server).\n• Dedicated Instances: Runs your instances on hardware isolated from other AWS accounts, but you do NOT choose which physical server they run on (no host-level placement control).",
+        visual: `<svg viewBox="0 0 460 140" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="140" rx="8" fill="#0f172a"/>
+            <!-- Dedicated Host -->
+            <rect x="28" y="14" width="180" height="92" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+            <text x="118" y="32" fill="#7dd3fc" font-size="10.5" text-anchor="middle" font-weight="bold">Dedicated Host</text>
+            <g fill="#0284c7" stroke="#bae6fd" stroke-width="1">
+                <rect x="44" y="40" width="148" height="15" rx="3"/>
+                <rect x="44" y="60" width="148" height="15" rx="3"/>
+                <rect x="44" y="80" width="148" height="15" rx="3"/>
+            </g>
+            <text x="118" y="122" fill="#bae6fd" font-size="9" text-anchor="middle">Entire Server + Placement Control</text>
+            <!-- Dedicated Instance -->
+            <rect x="252" y="14" width="180" height="92" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+            <text x="342" y="32" fill="#e2e8f0" font-size="10.5" text-anchor="middle" font-weight="bold">Dedicated Instance</text>
+            <rect x="268" y="40" width="148" height="15" rx="3" fill="#334155" stroke="#64748b"/>
+            <rect x="268" y="60" width="148" height="15" rx="3" fill="#0284c7" stroke="#38bdf8" stroke-width="1.5"/>
+            <rect x="268" y="80" width="148" height="15" rx="3" fill="#334155" stroke="#64748b"/>
+            <text x="342" y="122" fill="#94a3b8" font-size="9" text-anchor="middle">Isolated Hardware (AWS Picks Host)</text>
+        </svg>`
+    },
+    {
+        id: "m2-c5-8",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 5: Amazon EC2 Pricing",
+        front: "Amazon EC2 Capacity Reservations: How do they work and when should you use them?",
+        back: "• Purpose: Reserves guaranteed compute capacity in a specific Availability Zone for current or future business-critical workloads with strict capacity requirements.\n• Billing: Charged at the On-Demand rate whether the reserved capacity is used or not (you pay for the reservation, and only pay once for instances running inside it).",
+        visual: `<div class="w-full max-w-md flex justify-center pt-1">
+            <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-indigo-500/15 border border-indigo-400/40 text-indigo-300 hover:bg-indigo-500/25 text-xs font-medium transition">
+                AWS Docs: EC2 Capacity Reservations ↗
+            </a>
+        </div>`
+    },
+    {
+        id: "m2-c5-9",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 5: Amazon EC2 Pricing",
+        front: "Quick Scenario Match: Which EC2 pricing option fits each workload?",
+        back: "• Testing/short-term unknown usage → On-Demand\n• Consistent $/hr spend across EC2, Fargate & Lambda → Savings Plans\n• Steady 24/7 app in a specific Region for 1–3 yrs → Reserved Instances\n• Interruptible batch processing / big data → Spot Instances\n• Bring-your-own per-socket/core server license → Dedicated Hosts\n• Guaranteed AZ capacity for critical launch → Capacity Reservations"
     }
+
 
 
 
