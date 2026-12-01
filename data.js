@@ -1348,7 +1348,243 @@ const FLASHCARDS_DATA = [
         section: "Concept 7: Directing Traffic with Elastic Load Balancing",
         front: "Healthcare Portal Use Case: How do ELB and Auto Scaling handle daily patient traffic?",
         back: "1. Low-Demand (Early Morning): Auto Scaling keeps minimal web servers running to match low appointment/record traffic; ELB distributes requests across them.\n2. High-Demand (Peak Hours): Auto Scaling automatically launches additional EC2 instances to handle the surge.\n3. Load Balancing & Resilience: ELB routes new requests to less busy servers and avoids unhealthy instances so patients never experience timeouts."
+    },
+
+
+
+    // --- Concept 8: Messaging and Queuing (Expanded 14-Card Deck) ---
+    {
+        id: "m2-c8-1",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 8: Messaging and Queuing",
+        front: "Coffee Shop Analogy: What problem happens when a cashier hands orders directly to a barista?",
+        back: "• Tight Synchronization Required: The process only works if both the cashier and barista are available at the exact same moment.\n• Bottlenecks & Dropped Orders: If the barista is busy or on break, the cashier is blocked from serving the next customer, causing slowdowns and dropped orders.",
+        visual: `<svg viewBox="0 0 460 115" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="115" rx="8" fill="#0f172a"/>
+            <rect x="24" y="26" width="130" height="62" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="89" y="53" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">Cashier</text>
+            <text x="89" y="68" fill="#93c5fd" font-size="8.5" text-anchor="middle">Stuck Waiting</text>
+            <path d="M158 57 H296" stroke="#ef4444" stroke-width="2" stroke-dasharray="5 3"/>
+            <circle cx="227" cy="57" r="13" fill="#450a0a" stroke="#ef4444" stroke-width="1.5"/>
+            <text x="227" y="61" fill="#fca5a5" font-size="11" text-anchor="middle" font-weight="bold">✕</text>
+            <rect x="302" y="26" width="134" height="62" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1.5"/>
+            <text x="369" y="53" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">Barista</text>
+            <text x="369" y="68" fill="#fca5a5" font-size="8.5" text-anchor="middle">Busy / On Break</text>
+            <text x="230" y="104" fill="#f87171" font-size="8.5" text-anchor="middle">Direct handoff = tightly coupled bottleneck</text>
+        </svg>`
+    },
+    {
+        id: "m2-c8-2",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 8: Messaging and Queuing",
+        front: "Coffee Shop Analogy: How does an 'order board' solve the cashier-to-barista bottleneck?",
+        back: "• Introducing a Buffer (Queue): Instead of handing orders directly to the barista, the cashier posts orders onto an order board.\n• Independent Pace: The cashier immediately serves the next customer without waiting, and the barista pulls orders from the board as soon as they are ready—preventing dropped orders.",
+        visual: `<svg viewBox="0 0 460 115" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="115" rx="8" fill="#0f172a"/>
+            <rect x="18" y="26" width="110" height="62" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="73" y="53" fill="#fff" font-size="10.5" text-anchor="middle" font-weight="bold">Cashier</text>
+            <text x="73" y="68" fill="#93c5fd" font-size="8.5" text-anchor="middle">Posts Orders</text>
+            <path d="M130 57 H168 M162 52 L168 57 L162 62" stroke="#38bdf8" stroke-width="2" fill="none"/>
+            <rect x="172" y="22" width="116" height="70" rx="8" fill="#312e81" stroke="#818cf8" stroke-width="1.6"/>
+            <text x="230" y="48" fill="#fff" font-size="10.5" text-anchor="middle" font-weight="bold">Order Board</text>
+            <text x="230" y="63" fill="#c7d2fe" font-size="8.5" text-anchor="middle">(Message Queue)</text>
+            <text x="230" y="77" fill="#a5b4fc" font-size="8" text-anchor="middle">Holds Orders Safely</text>
+            <path d="M290 57 H328 M322 52 L328 57 L322 62" stroke="#4ade80" stroke-width="2" fill="none"/>
+            <rect x="332" y="26" width="110" height="62" rx="8" fill="#1e293b" stroke="#4ade80" stroke-width="1.5"/>
+            <text x="387" y="53" fill="#fff" font-size="10.5" text-anchor="middle" font-weight="bold">Barista</text>
+            <text x="387" y="68" fill="#86efac" font-size="8.5" text-anchor="middle">Pulls When Ready</text>
+            <text x="230" y="106" fill="#86efac" font-size="8.5" text-anchor="middle">Decoupled buffer eliminates slowdowns and lost orders</text>
+        </svg>`
+    },
+    {
+        id: "m2-c8-3",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 8: Messaging and Queuing",
+        front: "What is a 'Tightly Coupled' architecture, and what is its hallmark risk?",
+        back: "• Definition: An architecture where software components communicate directly with one another with no buffer in between.\n• Hallmark Risk (Cascading Failures): If Application B fails or stops accepting requests, Application A immediately experiences errors—potentially bringing down the entire system."
+    },
+    {
+        id: "m2-c8-4",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 8: Messaging and Queuing",
+        front: "What is a 'Loosely Coupled' architecture, and why is it an AWS best practice?",
+        back: "• Definition: An architecture where components are separated by a buffer (such as a message queue) instead of communicating directly.\n• Fault Isolation: If Application B fails, Application A continues sending messages into the queue without disruption. Once Application B recovers, it processes the queued messages—preventing cascading failures."
+    },
+    {
+        id: "m2-c8-5",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 8: Messaging and Queuing",
+        front: "Monolithic Applications vs. Microservices Architecture: How do they differ?",
+        back: "• Monolithic Applications: Traditional single-service design where database logic, web servers, UI, and business logic (Orders, Inventory, Payments, Shipping) are tightly coupled—one component failure can crash the entire app.\n• Microservices Architecture: Breaks the app into multiple separate, loosely coupled services—if one service fails, the others keep functioning normally.",
+        visual: `<svg viewBox="0 0 460 135" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="135" rx="8" fill="#0f172a"/>
+            <!-- Monolithic -->
+            <rect x="14" y="14" width="206" height="106" rx="8" fill="#1e293b" stroke="#f87171" stroke-width="1.5"/>
+            <text x="117" y="31" fill="#fca5a5" font-size="10" text-anchor="middle" font-weight="bold">Monolithic Service</text>
+            <g fill="#450a0a" stroke="#f87171" stroke-width="1.1">
+                <rect x="28" y="40" width="84" height="24" rx="4"/><rect x="122" y="40" width="84" height="24" rx="4"/>
+                <rect x="28" y="70" width="84" height="24" rx="4"/><rect x="122" y="70" width="84" height="24" rx="4"/>
+            </g>
+            <g fill="#fee2e2" font-size="9" text-anchor="middle">
+                <text x="70" y="55">Orders</text><text x="164" y="55">Inventory</text>
+                <text x="70" y="85">Payments</text><text x="164" y="85">Shipping</text>
+            </g>
+            <text x="117" y="110" fill="#f87171" font-size="8.5" text-anchor="middle">Single unit — failure impacts all</text>
+            <!-- Microservices -->
+            <rect x="240" y="14" width="206" height="106" rx="8" fill="#1e293b" stroke="#4ade80" stroke-width="1.5"/>
+            <text x="343" y="31" fill="#86efac" font-size="10" text-anchor="middle" font-weight="bold">Microservices</text>
+            <g fill="#14532d" stroke="#4ade80" stroke-width="1.1">
+                <rect x="254" y="40" width="76" height="24" rx="4"/><rect x="356" y="40" width="76" height="24" rx="4"/>
+                <rect x="254" y="70" width="76" height="24" rx="4"/><rect x="356" y="70" width="76" height="24" rx="4"/>
+            </g>
+            <line x1="330" y1="52" x2="356" y2="52" stroke="#22c55e" stroke-width="1.5"/>
+            <line x1="330" y1="82" x2="356" y2="82" stroke="#22c55e" stroke-width="1.5"/>
+            <line x1="292" y1="64" x2="292" y2="70" stroke="#22c55e" stroke-width="1.5"/>
+            <line x1="394" y1="64" x2="394" y2="70" stroke="#22c55e" stroke-width="1.5"/>
+            <g fill="#dcfce7" font-size="9" text-anchor="middle">
+                <text x="292" y="55">Orders</text><text x="394" y="55">Inventory</text>
+                <text x="292" y="85">Payments</text><text x="394" y="85">Shipping</text>
+            </g>
+            <text x="343" y="110" fill="#86efac" font-size="8.5" text-anchor="middle">Independent services — resilient</text>
+        </svg>`
+    },
+    {
+        id: "m2-c8-6",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 8: Messaging and Queuing",
+        front: "What is Amazon Simple Queue Service (Amazon SQS) and what is a 'payload'?",
+        back: "• Amazon SQS: A fully managed message queuing service that lets you send, store, and receive messages between software components at any volume—without losing messages or requiring consumers to be online simultaneously.\n• Payload: The actual data contained inside a message (for example, a customer's name, coffee order, and order timestamp)."
+    },
+    {
+        id: "m2-c8-7",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 8: Messaging and Queuing",
+        front: "What is the 4-step lifecycle of a message in Amazon SQS?",
+        back: "1. Send: A producer application places a message into an SQS queue.\n2. Store: SQS reliably buffers the message in the automatically scaling queue until a consumer is ready.\n3. Retrieve & Process: A consumer service pulls the message from the queue and processes it.\n4. Remove: Once processed, the consumer deletes the message from the queue so it isn't processed twice."
+    },
+    {
+        id: "m2-c8-8",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 8: Messaging and Queuing",
+        front: "Amazon SQS Use Case: How does an SQS queue solve a customer support ticket bottleneck?",
+        back: "• The Challenge: Support agents assign tickets directly to technical specialists; if a specialist is busy or unavailable, agents are stuck waiting and customer wait times spike.\n• The SQS Solution: Support agents place incoming tickets into an SQS queue backlog and immediately assist new customers. Technical specialists pull and resolve tickets from the queue at their own pace.",
+        visual: `<svg viewBox="0 0 460 125" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="125" rx="8" fill="#0f172a"/>
+            <rect x="16" y="34" width="115" height="56" rx="7" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="73" y="59" fill="#fff" font-size="10" text-anchor="middle" font-weight="bold">Support Agent</text>
+            <text x="73" y="73" fill="#93c5fd" font-size="8.5" text-anchor="middle">Adds Ticket to Queue</text>
+            <path d="M133 62 H165 M159 57 L165 62 L159 67" stroke="#38bdf8" stroke-width="2" fill="none"/>
+            <rect x="168" y="28" width="124" height="68" rx="8" fill="#3b0764" stroke="#e879f9" stroke-width="1.6"/>
+            <text x="230" y="48" fill="#f5d0fe" font-size="10" text-anchor="middle" font-weight="bold">SQS Ticket Queue</text>
+            <g fill="#701a75" stroke="#f0abfc" stroke-width="1">
+                <rect x="180" y="56" width="28" height="28" rx="4"/>
+                <rect x="216" y="56" width="28" height="28" rx="4"/>
+                <rect x="252" y="56" width="28" height="28" rx="4"/>
+            </g>
+            <g fill="#fae8ff" font-size="7.5" text-anchor="middle">
+                <text x="194" y="73">Tkt 1</text><text x="230" y="73">Tkt 2</text><text x="266" y="73">Tkt 3</text>
+            </g>
+            <path d="M294 62 H326 M320 57 L326 62 L320 67" stroke="#4ade80" stroke-width="2" fill="none"/>
+            <rect x="329" y="34" width="115" height="56" rx="7" fill="#1e293b" stroke="#4ade80" stroke-width="1.5"/>
+            <text x="386" y="59" fill="#fff" font-size="10" text-anchor="middle" font-weight="bold">Tech Specialist</text>
+            <text x="386" y="73" fill="#86efac" font-size="8.5" text-anchor="middle">Pulls &amp; Resolves</text>
+            <text x="230" y="114" fill="#94a3b8" font-size="8.5" text-anchor="middle">No delays or dropped tickets even during high support volume</text>
+        </svg>`
+    },
+    {
+        id: "m2-c8-9",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 8: Messaging and Queuing",
+        front: "What is Amazon Simple Notification Service (Amazon SNS), and how does it differ from SQS?",
+        back: "• Publish-Subscribe (Pub/Sub): Publishers send messages to an SNS topic, which immediately pushes (fans out) messages to all subscribed endpoints.\n• Subscribers: Web servers, AWS Lambda functions, SQS queues, email addresses, SMS text messages, and mobile push notifications.\n• Key Difference vs. SQS: SQS holds messages in a queue until polled; SNS delivers notifications immediately (like a barista calling out an order)."
+    },
+    {
+        id: "m2-c8-10",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 8: Messaging and Queuing",
+        front: "Amazon SNS Use Case: What are the 3 steps to replace mass emails with tailored customer alerts?",
+        back: "1. Segment the Communication: Create separate SNS topics for each area of interest (New Products, Special Offers, Upcoming Events).\n2. Let Customers Choose Topics: Customers subscribe only to the specific topics they care about.\n3. Send Tailored Notifications: SNS promptly delivers personalized updates only to subscribers of each topic—improving relevance and customer engagement.",
+        visual: `<svg viewBox="0 0 460 125" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="125" rx="8" fill="#0f172a"/>
+            <rect x="14" y="40" width="96" height="44" rx="7" fill="#1e293b" stroke="#ff9900" stroke-width="1.5"/>
+            <text x="62" y="60" fill="#fff" font-size="10" text-anchor="middle" font-weight="bold">Publisher</text>
+            <text x="62" y="73" fill="#fcd34d" font-size="8.5" text-anchor="middle">Sends Update</text>
+            <path d="M112 54 L152 30 M112 62 H152 M112 70 L152 94" stroke="#ff9900" stroke-width="1.6" fill="none"/>
+            <g fill="#312e81" stroke="#818cf8" stroke-width="1.3">
+                <rect x="155" y="14" width="130" height="26" rx="6"/>
+                <rect x="155" y="49" width="130" height="26" rx="6"/>
+                <rect x="155" y="84" width="130" height="26" rx="6"/>
+            </g>
+            <g fill="#e0e7ff" font-size="9" text-anchor="middle" font-weight="600">
+                <text x="220" y="31">1. New Products Topic</text>
+                <text x="220" y="66">2. Special Offers Topic</text>
+                <text x="220" y="101">3. Events Topic</text>
+            </g>
+            <path d="M287 27 H324 M287 62 H324 M287 97 H324" stroke="#2dd4bf" stroke-width="1.6"/>
+            <g fill="#134e4a" stroke="#2dd4bf" stroke-width="1.2">
+                <rect x="327" y="14" width="118" height="26" rx="6"/>
+                <rect x="327" y="49" width="118" height="26" rx="6"/>
+                <rect x="327" y="84" width="118" height="26" rx="6"/>
+            </g>
+            <g fill="#ccfbf1" font-size="8.5" text-anchor="middle">
+                <text x="386" y="31">Opt-in Subscribers</text>
+                <text x="386" y="66">Opt-in Subscribers</text>
+                <text x="386" y="101">Opt-in Subscribers</text>
+            </g>
+        </svg>`
+    },
+    {
+        id: "m2-c8-11",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 8: Messaging and Queuing",
+        front: "What is Amazon EventBridge and what core capabilities does it provide?",
+        back: "• Purpose: A serverless event bus service that connects application components using real-time events to build scalable, event-driven architectures.\n• Event Sources: Custom applications, AWS services, and third-party SaaS software.\n• Core Capabilities: Receives, filters, transforms, and routes events—and buffers events if a target service temporarily fails until it becomes available again."
+    },
+    {
+        id: "m2-c8-12",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 8: Messaging and Queuing",
+        front: "Amazon EventBridge Use Case: What 4 steps happen when a customer places a food delivery order?",
+        back: "EventBridge routes the order event across four independent microservices:\n1. Payment Processing: Verifies and processes the customer's payment.\n2. Restaurant Notification: Alerts the restaurant to start preparing the meal.\n3. Inventory Management: Checks whether ingredients are available.\n4. Delivery Dispatch: Notifies a delivery driver to pick up and deliver the meal.",
+        visual: `<svg viewBox="0 0 460 120" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="120" rx="8" fill="#0f172a"/>
+            <text x="230" y="18" fill="#f472b6" font-size="10" text-anchor="middle" font-weight="bold">EventBridge Food Delivery Order Workflow</text>
+            <g fill="#1e293b" stroke="#ec4899" stroke-width="1.3">
+                <rect x="14" y="30" width="98" height="66" rx="7"/>
+                <rect x="125" y="30" width="98" height="66" rx="7" stroke="#22c55e"/>
+                <rect x="236" y="30" width="98" height="66" rx="7" stroke="#38bdf8"/>
+                <rect x="347" y="30" width="99" height="66" rx="7" stroke="#2dd4bf"/>
+            </g>
+            <path d="M112 63 H125 M223 63 H236 M334 63 H347" stroke="#94a3b8" stroke-width="1.6"/>
+            <g fill="#fff" font-size="9.5" text-anchor="middle" font-weight="bold">
+                <text x="63" y="53">1. Payment</text><text x="63" y="66">Processing</text>
+                <text x="174" y="53">2. Restaurant</text><text x="174" y="66">Notification</text>
+                <text x="285" y="53">3. Inventory</text><text x="285" y="66">Management</text>
+                <text x="396" y="53">4. Delivery</text><text x="396" y="66">Dispatch</text>
+            </g>
+            <g fill="#94a3b8" font-size="8" text-anchor="middle">
+                <text x="63" y="83">Verify charge</text>
+                <text x="174" y="83">Start cooking</text>
+                <text x="285" y="83">Check stock</text>
+                <text x="396" y="83">Assign driver</text>
+            </g>
+        </svg>`
+    },
+    {
+        id: "m2-c8-13",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 8: Messaging and Queuing",
+        front: "How does EventBridge handle peak traffic or a service outage in the food delivery example?",
+        back: "• Peak Traffic Handling: Scales automatically to route high volumes of order events while allowing each service (payment, restaurant, inventory, delivery) to work independently.\n• Outage Resilience: If one downstream service fails, EventBridge stores the event and delivers it as soon as that service recovers."
+    },
+    {
+        id: "m2-c8-14",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 8: Messaging and Queuing",
+        front: "Quick Comparison: Amazon SQS vs. Amazon SNS vs. Amazon EventBridge",
+        back: "• Amazon SQS (Message Queue): Buffers messages in a queue until a consumer retrieves, processes, and deletes them.\n• Amazon SNS (Pub/Sub Fan-Out): Immediately pushes messages from a topic to multiple subscribers (Lambda, SQS, HTTP, SMS, email, mobile push).\n• Amazon EventBridge (Serverless Event Bus): Receives, filters, transforms, and routes events between custom apps, AWS services, and third-party SaaS."
     }
+
 
 
 
