@@ -1583,7 +1583,77 @@ const FLASHCARDS_DATA = [
         section: "Concept 8: Messaging and Queuing",
         front: "Quick Comparison: Amazon SQS vs. Amazon SNS vs. Amazon EventBridge",
         back: "• Amazon SQS (Message Queue): Buffers messages in a queue until a consumer retrieves, processes, and deletes them.\n• Amazon SNS (Pub/Sub Fan-Out): Immediately pushes messages from a topic to multiple subscribers (Lambda, SQS, HTTP, SMS, email, mobile push).\n• Amazon EventBridge (Serverless Event Bus): Receives, filters, transforms, and routes events between custom apps, AWS services, and third-party SaaS."
+    },
+
+
+    // --- Module 2 Summary & Resources ---
+    {
+        id: "m2-sum-1",
+        module: "Module 2: Compute in the Cloud",
+        section: "Module Summary & Resources",
+        front: "Module 2 Recap: How do EC2, Auto Scaling, ELB, SQS, and SNS work together in a cloud architecture?",
+        back: "• Amazon EC2: Runs scalable virtual servers tailored by instance family, AMI, and pricing model.\n• Elastic Load Balancing (ELB): Distributes incoming traffic evenly across healthy instances.\n• Amazon EC2 Auto Scaling: Dynamically adds or removes EC2 instances based on demand.\n• Amazon SQS & SNS: Decouple application tiers using durable message queues (SQS) and instant pub/sub notifications (SNS).",
+        visual: `<svg viewBox="0 0 460 135" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="135" rx="8" fill="#0f172a"/>
+            <text x="230" y="17" fill="#fcd34d" font-size="10" text-anchor="middle" font-weight="bold">Module 2 Compute Architecture Blueprint</text>
+            <rect x="14" y="46" width="76" height="44" rx="7" fill="#3b0764" stroke="#c084fc" stroke-width="1.4"/>
+            <text x="52" y="66" fill="#fff" font-size="10" text-anchor="middle" font-weight="bold">ELB</text>
+            <text x="52" y="79" fill="#e9d5ff" font-size="8" text-anchor="middle">Routes Traffic</text>
+            <path d="M92 68 H116" stroke="#38bdf8" stroke-width="1.8"/>
+            <rect x="118" y="30" width="128" height="76" rx="8" fill="#1e293b" stroke="#ff9900" stroke-dasharray="4 2" stroke-width="1.5"/>
+            <text x="182" y="45" fill="#fcd34d" font-size="8.5" text-anchor="middle" font-weight="bold">EC2 Auto Scaling</text>
+            <rect x="130" y="53" width="46" height="42" rx="5" fill="#ea580c" stroke="#fed7aa" stroke-width="1"/>
+            <rect x="188" y="53" width="46" height="42" rx="5" fill="#ea580c" stroke="#fed7aa" stroke-width="1"/>
+            <text x="153" y="77" fill="#fff" font-size="9" text-anchor="middle" font-weight="bold">EC2</text>
+            <text x="211" y="77" fill="#fff" font-size="9" text-anchor="middle" font-weight="bold">EC2</text>
+            <path d="M248 54 L282 40 M248 82 L282 96" stroke="#2dd4bf" stroke-width="1.6" fill="none"/>
+            <rect x="285" y="26" width="160" height="34" rx="6" fill="#312e81" stroke="#818cf8" stroke-width="1.3"/>
+            <text x="365" y="41" fill="#fff" font-size="9.5" text-anchor="middle" font-weight="bold">Amazon SQS</text>
+            <text x="365" y="53" fill="#c7d2fe" font-size="8" text-anchor="middle">Decoupled Message Queuing</text>
+            <rect x="285" y="74" width="160" height="34" rx="6" fill="#134e4a" stroke="#2dd4bf" stroke-width="1.3"/>
+            <text x="365" y="89" fill="#fff" font-size="9.5" text-anchor="middle" font-weight="bold">Amazon SNS</text>
+            <text x="365" y="101" fill="#ccfbf1" font-size="8" text-anchor="middle">Pub/Sub Push, SMS &amp; Email</text>
+        </svg>`
+    },
+    {
+        id: "m2-sum-2",
+        module: "Module 2: Compute in the Cloud",
+        section: "Module Summary & Resources",
+        front: "Official AWS Resources: General Compute Overviews, Blog & Hands-On Tutorials",
+        back: "• Compute on AWS: Overview of AWS cloud computing services.\n• AWS Compute Blog: Updates, tutorials, and best practices for EC2, Lambda, and ECS.\n• AWS Compute Services Whitepaper: In-depth introduction to AWS compute services.\n• Hands-On Tutorials: Practical step-by-step labs for beginners.",
+        visual: `<div class="w-full max-w-md grid grid-cols-2 gap-2 pt-1">
+            <a href="https://aws.amazon.com/products/compute" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-2.5 py-1.5 rounded-lg bg-slate-800/90 border border-amber-400/40 text-amber-300 hover:bg-amber-500/20 text-xs font-medium text-center transition">Compute on AWS ↗</a>
+            <a href="https://aws.amazon.com/blogs/compute/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-2.5 py-1.5 rounded-lg bg-slate-800/90 border border-amber-400/40 text-amber-300 hover:bg-amber-500/20 text-xs font-medium text-center transition">AWS Compute Blog ↗</a>
+            <a href="https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-2.5 py-1.5 rounded-lg bg-slate-800/90 border border-sky-400/40 text-sky-300 hover:bg-sky-500/20 text-xs font-medium text-center transition">Compute Whitepaper ↗</a>
+            <a href="https://aws.amazon.com/getting-started/hands-on/?awsf.getting-started-category=category%23compute&awsf.getting-started-content-type=content-type%23hands-on" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-2.5 py-1.5 rounded-lg bg-slate-800/90 border border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/20 text-xs font-medium text-center transition">Hands-On Tutorials ↗</a>
+        </div>`
+    },
+    {
+        id: "m2-sum-3",
+        module: "Module 2: Compute in the Cloud",
+        section: "Module Summary & Resources",
+        front: "Official AWS Resources: Amazon EC2, Instance Types, Pricing & Auto Scaling",
+        back: "• Amazon EC2: Virtual servers in the cloud with flexible compute capacity.\n• Amazon EC2 Instance Types: Detailed specs and use cases across compute, memory, and storage families.\n• Amazon EC2 Pricing: Guide to On-Demand, Savings Plans, Reserved, Spot, and Dedicated options.\n• Amazon EC2 Auto Scaling: Automatic instance fleet scaling for availability and cost efficiency.",
+        visual: `<div class="w-full max-w-md grid grid-cols-2 gap-2 pt-1">
+            <a href="https://aws.amazon.com/ec2/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-2.5 py-1.5 rounded-lg bg-slate-800/90 border border-amber-400/40 text-amber-300 hover:bg-amber-500/20 text-xs font-medium text-center transition">Amazon EC2 ↗</a>
+            <a href="https://aws.amazon.com/ec2/instance-types/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-2.5 py-1.5 rounded-lg bg-slate-800/90 border border-sky-400/40 text-sky-300 hover:bg-sky-500/20 text-xs font-medium text-center transition">EC2 Instance Types ↗</a>
+            <a href="https://aws.amazon.com/ec2/pricing/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-2.5 py-1.5 rounded-lg bg-slate-800/90 border border-teal-400/40 text-teal-300 hover:bg-teal-500/20 text-xs font-medium text-center transition">EC2 Pricing Guide ↗</a>
+            <a href="https://aws.amazon.com/ec2/autoscaling/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-2.5 py-1.5 rounded-lg bg-slate-800/90 border border-indigo-400/40 text-indigo-300 hover:bg-indigo-500/20 text-xs font-medium text-center transition">EC2 Auto Scaling ↗</a>
+        </div>`
+    },
+    {
+        id: "m2-sum-4",
+        module: "Module 2: Compute in the Cloud",
+        section: "Module Summary & Resources",
+        front: "Official AWS Resources: Elastic Load Balancing (ELB), Amazon SNS & Amazon SQS",
+        back: "• Elastic Load Balancing (ELB): Distributes incoming traffic across multiple EC2 instances for high availability and fault tolerance.\n• Amazon Simple Notification Service (SNS): Pub/sub messaging for SMS, email, mobile push, and application alerts.\n• Amazon Simple Queue Service (SQS): Decouples components through durable message queuing.",
+        visual: `<div class="w-full max-w-md flex flex-wrap justify-center gap-2 pt-1">
+            <a href="https://aws.amazon.com/elasticloadbalancing/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-lg bg-slate-800/90 border border-purple-400/40 text-purple-300 hover:bg-purple-500/20 text-xs font-medium transition">Elastic Load Balancing ↗</a>
+            <a href="https://aws.amazon.com/sns/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-lg bg-slate-800/90 border border-pink-400/40 text-pink-300 hover:bg-pink-500/20 text-xs font-medium transition">Amazon SNS ↗</a>
+            <a href="https://aws.amazon.com/sqs/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-lg bg-slate-800/90 border border-fuchsia-400/40 text-fuchsia-300 hover:bg-fuchsia-500/20 text-xs font-medium transition">Amazon SQS ↗</a>
+        </div>`
     }
+
 
 
 
