@@ -738,7 +738,241 @@ const FLASHCARDS_DATA = [
                 Open AWS EC2 Instance Type Names Documentation ↗
             </a>
         </div>`
+    },
+
+
+
+    // --- Concept 3: How to Provision AWS Resources ---
+    {
+        id: "m2-c3-1",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 3: How to Provision AWS Resources",
+        front: "How do all interactions with AWS services work under the hood, and what are the 3 primary ways to invoke them?",
+        back: "In AWS, every action (launching, stopping, or modifying resources) is an API call.\nYou can invoke AWS APIs through three primary methods:\n1. AWS Management Console (visual web interface)\n2. AWS Command Line Interface / AWS CLI (terminal & scripts)\n3. AWS Software Development Kit / AWS SDK (programming languages)",
+        visual: `<svg viewBox="0 0 460 135" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="135" rx="8" fill="#0f172a"/>
+            <g fill="#1e293b" stroke="#6366f1" stroke-width="1.5">
+                <rect x="20" y="14" width="125" height="44" rx="7"/>
+                <rect x="167" y="14" width="125" height="44" rx="7"/>
+                <rect x="315" y="14" width="125" height="44" rx="7"/>
+            </g>
+            <g fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">
+                <text x="82" y="34">AWS Console</text>
+                <text x="230" y="34">AWS CLI</text>
+                <text x="377" y="34">AWS SDK</text>
+            </g>
+            <g fill="#a5b4fc" font-size="8.5" text-anchor="middle">
+                <text x="82" y="48">Visual Web UI</text>
+                <text x="230" y="48">Terminal / Scripts</text>
+                <text x="377" y="48">Code (Python, Java...)</text>
+            </g>
+            <path d="M82 58 V74 H377 V58 M230 58 V88" stroke="#22c55e" stroke-width="1.8" fill="none"/>
+            <rect x="115" y="88" width="230" height="33" rx="7" fill="#134e4a" stroke="#2dd4bf" stroke-width="1.5"/>
+            <text x="230" y="109" fill="#ccfbf1" font-size="11" text-anchor="middle" font-weight="bold">AWS Cloud APIs (Behind the Scenes)</text>
+        </svg>`
+    },
+    {
+        id: "m2-c3-2",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 3: How to Provision AWS Resources",
+        front: "AWS Management Console: What is it good for, and why avoid it for repetitive production deployments?",
+        back: "• Good For: Learning AWS services, visual workflows, search, setting up test environments, viewing bills, monitoring alarms/resources (including via the mobile app with multiple logged-in identities).\n• Production Drawback: Manual point-and-click configuration across multiple screens is slow and prone to human error (e.g., forgetting a checkbox or misspelling a setting)."
+    },
+    {
+        id: "m2-c3-3",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 3: How to Provision AWS Resources",
+        front: "AWS CLI & AWS CloudShell: How do they work and what are their key benefits?",
+        back: "• AWS CLI: Manage AWS services directly from a terminal across Windows, macOS, and Linux using text-based commands—enabling repeatable automation via scripts.\n• AWS CloudShell: A browser-based, managed cloud terminal with the AWS CLI already pre-installed and ready to run.",
+        visual: `<svg viewBox="0 0 460 120" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="120" rx="8" fill="#0f172a"/>
+            <rect x="18" y="12" width="424" height="96" rx="7" fill="#020617" stroke="#334155" stroke-width="1.4"/>
+            <circle cx="34" cy="25" r="4" fill="#ef4444"/><circle cx="47" cy="25" r="4" fill="#f59e0b"/><circle cx="60" cy="25" r="4" fill="#22c55e"/>
+            <text x="230" y="28" fill="#64748b" font-size="9" text-anchor="middle" font-family="monospace">AWS CloudShell / Terminal</text>
+            <text x="30" y="52" fill="#4ade80" font-size="10.5" font-family="monospace">$ aws ec2 run-instances ...</text>
+            <text x="44" y="66" fill="#94a3b8" font-size="9" font-family="sans-serif">→ Programmatically launches new EC2 instances</text>
+            <text x="30" y="86" fill="#38bdf8" font-size="10.5" font-family="monospace">$ aws ec2 describe-availability-zones</text>
+            <text x="44" y="100" fill="#94a3b8" font-size="9" font-family="sans-serif">→ Lists all Availability Zones in the current Region</text>
+        </svg>`
+    },
+    {
+        id: "m2-c3-4",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 3: How to Provision AWS Resources",
+        front: "AWS SDK: What is it and when should developers use it?",
+        back: "• Purpose: Simplifies integrating AWS services directly into your application code by providing language-specific APIs.\n• Supported Languages: Python, Java, C++, .NET, JavaScript, and more (with official documentation and sample code).\n• Example: Running a Python script in VS Code to programmatically list all EC2 instances in a Region."
+    },
+    {
+        id: "m2-c3-5",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 3: How to Provision AWS Resources",
+        front: "Why is Amazon EC2 considered an 'unmanaged' service, and what are the customer's responsibilities?",
+        back: "Because EC2 gives you direct control over virtual machines (IaaS), you must perform all OS and application security configuration and management tasks:\n• Configuring security & IAM access control\n• Managing the guest operating system (OS) and applying updates/patches\n• Managing installed platforms, applications, and customer data (client/server-side encryption)\n• Configuring network traffic protection and firewalls (security groups)",
+        visual: `<svg viewBox="0 0 460 155" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="155" rx="8" fill="#0f172a"/>
+            <text x="230" y="17" fill="#e2e8f0" font-size="10" text-anchor="middle" font-weight="bold">Unmanaged Service (Amazon EC2) — Shared Responsibility</text>
+            <!-- Customer Layer -->
+            <rect x="16" y="25" width="130" height="82" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.3"/>
+            <text x="81" y="62" fill="#fff" font-size="10.5" text-anchor="middle" font-weight="bold">Customer</text>
+            <text x="81" y="76" fill="#bae6fd" font-size="9" text-anchor="middle">Security IN the Cloud</text>
+            <g fill="#082f49" stroke="#0284c7" stroke-width="1">
+                <rect x="156" y="25" width="288" height="18" rx="4"/>
+                <rect x="156" y="46" width="288" height="18" rx="4"/>
+                <rect x="156" y="67" width="288" height="18" rx="4"/>
+                <rect x="156" y="88" width="288" height="19" rx="4"/>
+            </g>
+            <g fill="#e0f2fe" font-size="8.5" text-anchor="middle" font-weight="600">
+                <text x="300" y="37">Customer Data &amp; Client/Server-Side Encryption</text>
+                <text x="300" y="58">Platform &amp; Application Management</text>
+                <text x="300" y="79">Guest OS Patching &amp; Updates</text>
+                <text x="300" y="100">Network Traffic &amp; Firewall (Security Groups)</text>
+            </g>
+            <!-- AWS Layer -->
+            <rect x="16" y="113" width="130" height="34" rx="6" fill="#78350f" stroke="#fbbf24" stroke-width="1.3"/>
+            <text x="81" y="128" fill="#fff" font-size="10.5" text-anchor="middle" font-weight="bold">AWS</text>
+            <text x="81" y="140" fill="#fde68a" font-size="8.5" text-anchor="middle">Security OF the Cloud</text>
+            <rect x="156" y="113" width="288" height="34" rx="4" fill="#451a03" stroke="#d97706" stroke-width="1"/>
+            <text x="300" y="127" fill="#fef3c7" font-size="8.5" text-anchor="middle" font-weight="600">Virtualization Software (Compute, Storage, DB, Net)</text>
+            <text x="300" y="140" fill="#fde68a" font-size="8.5" text-anchor="middle" font-weight="600">Physical Hardware &amp; AWS Global Infrastructure</text>
+        </svg>`
+    },
+    {
+        id: "m2-c3-6",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 3: How to Provision AWS Resources",
+        front: "What is the key difference between Unmanaged and Managed AWS services?",
+        back: "• Unmanaged Services (e.g., Amazon EC2): Give you full control over the virtual server, meaning you handle OS patching, updates, software setup, and firewall rules.\n• Managed Services: AWS takes over underlying operational tasks like OS patching, maintenance, and scaling so you can focus on your data and application logic."
+    },
+
+
+
+    // --- Concept 4: Launching an EC2 Instance & AMIs ---
+    {
+        id: "m2-c4-1",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 4: Launching an EC2 Instance & AMIs",
+        front: "EC2 Launch Demo: What are the 7 key configurations set when launching an EC2 web server?",
+        back: "1. Instance Name: Label to easily identify the instance.\n2. AMI: Template defining the OS (e.g., Amazon Linux AMI).\n3. Instance Type: Compute/memory size (e.g., Free Tier t2.micro: 1 vCPU, 1 GB RAM).\n4. Key Pair: Public/private keys for secure login.\n5. Network Settings: Firewall rules (e.g., allow HTTP traffic from the internet).\n6. Storage (EBS): Disk space (e.g., 8 GB gp3 Elastic Block Store volume).\n7. User Data (Advanced Details): Startup script to install/activate software (e.g., Nginx web server).",
+        visual: `<svg viewBox="0 0 460 130" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="130" rx="8" fill="#0f172a"/>
+            <text x="230" y="18" fill="#fcd34d" font-size="10" text-anchor="middle" font-weight="bold">EC2 Web Server Launch Checklist</text>
+            <g fill="#1e293b" stroke="#ff9900" stroke-width="1.2">
+                <rect x="12" y="28" width="102" height="36" rx="6"/>
+                <rect x="123" y="28" width="102" height="36" rx="6"/>
+                <rect x="234" y="28" width="102" height="36" rx="6"/>
+                <rect x="345" y="28" width="103" height="36" rx="6"/>
+                <rect x="45" y="74" width="115" height="36" rx="6" stroke="#2dd4bf"/>
+                <rect x="172" y="74" width="115" height="36" rx="6" stroke="#2dd4bf"/>
+                <rect x="299" y="74" width="115" height="36" rx="6" stroke="#2dd4bf"/>
+            </g>
+            <g fill="#fff" font-size="9" text-anchor="middle" font-weight="600">
+                <text x="63" y="44">1. Name</text><text x="63" y="56" fill="#94a3b8" font-size="8">Instance Tag</text>
+                <text x="174" y="44">2. AMI</text><text x="174" y="56" fill="#94a3b8" font-size="8">Amazon Linux</text>
+                <text x="285" y="44">3. Type</text><text x="285" y="56" fill="#94a3b8" font-size="8">t2.micro (1vCPU)</text>
+                <text x="396" y="44">4. Key Pair</text><text x="396" y="56" fill="#94a3b8" font-size="8">Pub / Priv Keys</text>
+                <text x="102" y="90">5. Network</text><text x="102" y="102" fill="#99f6e4" font-size="8">Allow HTTP</text>
+                <text x="229" y="90">6. Storage</text><text x="229" y="102" fill="#99f6e4" font-size="8">8 GB gp3 EBS</text>
+                <text x="356" y="90">7. User Data</text><text x="356" y="102" fill="#99f6e4" font-size="8">Install Nginx</text>
+            </g>
+        </svg>`
+    },
+    {
+        id: "m2-c4-2",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 4: Launching an EC2 Instance & AMIs",
+        front: "How does an EC2 Key Pair work when logging into an instance?",
+        back: "A key pair consists of two cryptographic keys used for secure login:\n• Public Key: Injected directly into the EC2 instance by AWS at launch.\n• Private Key: Kept securely by you on your local machine to authenticate when connecting."
+    },
+    {
+        id: "m2-c4-3",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 4: Launching an EC2 Instance & AMIs",
+        front: "What is EC2 'User Data' used for during instance launch?",
+        back: "Located under Advanced Details, User Data lets you pass a startup script that runs automatically when the instance boots—such as installing and activating the Nginx web server on a generic Amazon Linux AMI so it immediately serves web traffic via its Public IP."
+    },
+    {
+        id: "m2-c4-4",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 4: Launching an EC2 Instance & AMIs",
+        front: "What are the 5 core components included inside an Amazon Machine Image (AMI)?",
+        back: "An AMI is a pre-built virtual machine template that includes:\n1. Operating system (OS)\n2. Storage setup\n3. Architecture type\n4. Permissions for launching\n5. Any extra pre-installed software\n(You can use one AMI to launch many identical EC2 instances.)",
+        visual: `<svg viewBox="0 0 460 135" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="135" rx="8" fill="#0f172a"/>
+            <rect x="18" y="22" width="165" height="90" rx="8" fill="#134e4a" stroke="#2dd4bf" stroke-width="1.6"/>
+            <text x="100" y="42" fill="#fff" font-size="11.5" text-anchor="middle" font-weight="bold">AMI Blueprint</text>
+            <g fill="#ccfbf1" font-size="8.5" text-anchor="middle">
+                <text x="100" y="57">• Operating System</text>
+                <text x="100" y="69">• Storage &amp; Architecture</text>
+                <text x="100" y="81">• Launch Permissions</text>
+                <text x="100" y="93">• Pre-installed Software</text>
+            </g>
+            <path d="M188 52 L270 32 M188 67 L270 67 M188 82 L270 102" stroke="#4ade80" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <g fill="#14532d" stroke="#4ade80" stroke-width="1.4">
+                <rect x="275" y="16" width="165" height="28" rx="6"/>
+                <rect x="275" y="53" width="165" height="28" rx="6"/>
+                <rect x="275" y="90" width="165" height="28" rx="6"/>
+            </g>
+            <g fill="#dcfce7" font-size="10" text-anchor="middle" font-weight="600">
+                <text x="357" y="34">EC2 Instance 1 (Identical)</text>
+                <text x="357" y="71">EC2 Instance 2 (Identical)</text>
+                <text x="357" y="108">EC2 Instance 3 (Identical)</text>
+            </g>
+        </svg>`
+    },
+    {
+        id: "m2-c4-5",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 4: Launching an EC2 Instance & AMIs",
+        front: "What are the three ways to obtain and use AMIs?",
+        back: "1. Create your own: Build a custom AMI with specific configurations and software tailored to your application.\n2. Use available AWS AMIs: Pre-configured by AWS for common operating systems and software.\n3. Purchase from AWS Marketplace: Third-party vendor AMIs pre-packaged with specialized software for specific use cases.",
+        visual: `<svg viewBox="0 0 460 120" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="120" rx="8" fill="#0f172a"/>
+            <g fill="#1e293b" stroke="#38bdf8" stroke-width="1.5">
+                <rect x="16" y="22" width="132" height="76" rx="8"/>
+                <rect x="164" y="22" width="132" height="76" rx="8" stroke="#ff9900"/>
+                <rect x="312" y="22" width="132" height="76" rx="8" stroke="#818cf8"/>
+            </g>
+            <g fill="#fff" font-size="10.5" text-anchor="middle" font-weight="bold">
+                <text x="82" y="50">1. Create Your Own</text>
+                <text x="230" y="50">2. AWS AMIs</text>
+                <text x="378" y="50">3. AWS Marketplace</text>
+            </g>
+            <g fill="#94a3b8" font-size="8.5" text-anchor="middle">
+                <text x="82" y="67">Custom OS &amp; App</text>
+                <text x="82" y="79">Tailored Setup</text>
+                <text x="230" y="67">Pre-configured by AWS</text>
+                <text x="230" y="79">Common OS &amp; Tools</text>
+                <text x="378" y="67">Third-Party Vendors</text>
+                <text x="378" y="79">Specialized Software</text>
+            </g>
+        </svg>`
+    },
+    {
+        id: "m2-c4-6",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 4: Launching an EC2 Instance & AMIs",
+        front: "How does 'AMI Repeatability' maintain consistency and efficiency when scaling applications?",
+        back: "Because every instance launched from the same AMI has an identical configuration and automated deployment:\n• Same Configuration & Consistent Environments: Dev, test, and production match identically.\n• Reduced Errors: Eliminates manual setup mistakes.\n• Scaling with Confidence: Streamlines launching and managing large-scale fleets of instances.",
+        visual: `<svg viewBox="0 0 460 115" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="115" rx="8" fill="#0f172a"/>
+            <path d="M16 57 H432 L446 57" stroke="#22c55e" stroke-width="3" fill="none"/>
+            <g fill="#1e293b" stroke="#22c55e" stroke-width="1.4">
+                <rect x="14" y="25" width="98" height="64" rx="7"/>
+                <rect x="125" y="25" width="98" height="64" rx="7"/>
+                <rect x="236" y="25" width="98" height="64" rx="7"/>
+                <rect x="347" y="25" width="99" height="64" rx="7"/>
+            </g>
+            <g fill="#fff" font-size="9.5" text-anchor="middle" font-weight="bold">
+                <text x="63" y="51">Same</text><text x="63" y="64">Configuration</text>
+                <text x="174" y="51">Automated</text><text x="174" y="64">Deployments</text>
+                <text x="285" y="51">Consistent</text><text x="285" y="64">Environments</text>
+                <text x="396" y="51">Scale With</text><text x="396" y="64">Confidence</text>
+            </g>
+            <text x="230" y="104" fill="#86efac" font-size="9" text-anchor="middle">AMI Repeatability eliminates configuration drift across environments</text>
+        </svg>`
     }
+
+
 
 
 
