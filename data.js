@@ -344,5 +344,128 @@ const FLASHCARDS_DATA = [
         section: "Concept 6: Module 1 Summary & IT Controls",
         front: "IT Controls: What are 'Shared Controls' and what are the three key examples?",
         back: "Controls that apply to both infrastructure and customer layers in separate contexts:\n1. Patch Management: AWS patches infrastructure flaws; customers patch guest OS and applications.\n2. Configuration Management: AWS configures infrastructure devices; customers configure guest OS, databases, and apps.\n3. Awareness & Training: AWS trains AWS employees; customers train their own employees."
+    },
+
+
+
+    // =====================================================================
+    // MODULE 2: COMPUTE IN THE CLOUD
+    // =====================================================================
+
+    // --- Concept 1: How Amazon EC2 Works ---
+    {
+        id: "m2-c1-1",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 1: How Amazon EC2 Works",
+        front: "EC2 Workflow: What are the three main steps involved in using an Amazon EC2 instance?",
+        back: "1. Launch an instance: Choose an AMI and instance type.\n2. Connect to the instance: Access it using SSH, RDP, or AWS Systems Manager.\n3. Use the instance: Run commands, install software, manage files, and perform tasks.",
+        visual: `<svg viewBox="0 0 460 145" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="145" rx="8" fill="#0f172a"/>
+            <rect x="12" y="35" width="125" height="75" rx="9" fill="#1e293b" stroke="#ff9900" stroke-width="1.5"/>
+            <rect x="167" y="35" width="125" height="75" rx="9" fill="#1e293b" stroke="#2dd4bf" stroke-width="1.5"/>
+            <rect x="322" y="35" width="125" height="75" rx="9" fill="#1e293b" stroke="#818cf8" stroke-width="1.5"/>
+            <g fill="#fff" text-anchor="middle" font-size="12" font-weight="600">
+                <text x="74" y="64">1. Launch</text>
+                <text x="229" y="64">2. Connect</text>
+                <text x="384" y="64">3. Use</text>
+            </g>
+            <g fill="#94a3b8" text-anchor="middle" font-size="9">
+                <text x="74" y="83">AMI + Instance Type</text>
+                <text x="229" y="83">SSH / RDP / SSM</text>
+                <text x="384" y="83">Run Applications</text>
+            </g>
+            <g stroke="#ff9900" stroke-width="2" fill="none">
+                <path d="M140 72 H160 M155 67 L160 72 L155 77"/>
+                <path d="M295 72 H315 M310 67 L315 72 L310 77"/>
+            </g>
+            <text x="230" y="130" fill="#94a3b8" text-anchor="middle" font-size="9">Amazon EC2: From provisioning to application usage</text>
+        </svg>`
+    },
+    {
+        id: "m2-c1-2",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 1: How Amazon EC2 Works",
+        front: "Launch Step 1: What is an Amazon Machine Image (AMI)?",
+        back: "An AMI is a template used to launch an EC2 instance. It defines the operating system and can include pre-installed software.",
+        visual: `<svg viewBox="0 0 460 140" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="140" rx="8" fill="#0f172a"/>
+            <rect x="145" y="15" width="170" height="45" rx="8" fill="#312e81" stroke="#818cf8" stroke-width="1.5"/>
+            <text x="230" y="34" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">AMI Template</text>
+            <text x="230" y="49" fill="#c7d2fe" font-size="9" text-anchor="middle">OS + Optional Software</text>
+            <path d="M230 60 V78 M230 78 H90 V94 M230 78 V94 M230 78 H370 V94" stroke="#ff9900" stroke-width="1.5" fill="none"/>
+            <g fill="#1e293b" stroke="#ff9900">
+                <rect x="35" y="94" width="110" height="30" rx="6"/>
+                <rect x="175" y="94" width="110" height="30" rx="6"/>
+                <rect x="315" y="94" width="110" height="30" rx="6"/>
+            </g>
+            <g fill="#fff" font-size="10" text-anchor="middle">
+                <text x="90" y="113">Instance 1</text>
+                <text x="230" y="113">Instance 2</text>
+                <text x="370" y="113">Instance 3</text>
+            </g>
+        </svg>`
+    },
+    {
+        id: "m2-c1-3",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 1: How Amazon EC2 Works",
+        front: "Launch Step 2: What does an EC2 instance type determine?",
+        back: "It determines the hardware resources available, including CPU, memory (RAM), and network performance. Choose based on your workload.",
+        visual: `<svg viewBox="0 0 460 135" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="135" rx="8" fill="#0f172a"/>
+            <rect x="150" y="12" width="160" height="38" rx="7" fill="#1e293b" stroke="#ff9900" stroke-width="1.5"/>
+            <text x="230" y="35" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">EC2 Instance Type</text>
+            <path d="M230 50 V70 M230 70 H85 V85 M230 70 V85 M230 70 H375 V85" stroke="#2dd4bf" stroke-width="1.5" fill="none"/>
+            <g fill="#134e4a" stroke="#2dd4bf">
+                <rect x="35" y="85" width="100" height="35" rx="6"/>
+                <rect x="180" y="85" width="100" height="35" rx="6"/>
+                <rect x="325" y="85" width="100" height="35" rx="6"/>
+            </g>
+            <g fill="#ccfbf1" font-size="12" text-anchor="middle" font-weight="600">
+                <text x="85" y="107">CPU</text>
+                <text x="230" y="107">Memory</text>
+                <text x="375" y="107">Network</text>
+            </g>
+        </svg>`
+    },
+    {
+        id: "m2-c1-4",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 1: How Amazon EC2 Works",
+        front: "Connect Step: How do administrators connect to Linux and Windows EC2 instances?",
+        back: "• Linux: SSH (Secure Shell).\n• Windows: RDP (Remote Desktop Protocol).\nThese allow administrators to remotely access and manage instances.",
+        visual: `<svg viewBox="0 0 460 140" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="140" rx="8" fill="#0f172a"/>
+            <rect x="145" y="12" width="170" height="35" rx="7" fill="#1e293b" stroke="#818cf8" stroke-width="1.5"/>
+            <text x="230" y="34" fill="#fff" font-size="12" text-anchor="middle" font-weight="bold">Administrator</text>
+            <path d="M230 47 V65 H110 V80 M230 65 H350 V80" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+            <rect x="35" y="80" width="150" height="45" rx="7" fill="#14532d" stroke="#4ade80"/>
+            <rect x="275" y="80" width="150" height="45" rx="7" fill="#1e3a8a" stroke="#60a5fa"/>
+            <g fill="#fff" font-size="12" text-anchor="middle" font-weight="bold">
+                <text x="110" y="99">Linux</text>
+                <text x="350" y="99">Windows</text>
+            </g>
+            <g fill="#bbf7d0" font-size="10" text-anchor="middle">
+                <text x="110" y="114">SSH</text>
+            </g>
+            <g fill="#bfdbfe" font-size="10" text-anchor="middle">
+                <text x="350" y="114">RDP</text>
+            </g>
+        </svg>`
+    },
+    {
+        id: "m2-c1-5",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 1: How Amazon EC2 Works",
+        front: "What is AWS Systems Manager used for when accessing EC2 instances?",
+        back: "It provides a secure and simplified way to access and manage EC2 instances without relying only on traditional SSH or RDP connections."
+    },
+    {
+        id: "m2-c1-6",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 1: How Amazon EC2 Works",
+        front: "Use Step: What can you do after connecting to an EC2 instance?",
+        back: "• Run commands and applications.\n• Install or configure software.\n• Add and manage storage.\n• Organize files and perform administrative tasks."
     }
+
 ];
