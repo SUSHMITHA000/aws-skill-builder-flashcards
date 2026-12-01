@@ -94,7 +94,7 @@ function populateModuleDropdown() {
     moduleSelectEl.value = selectedModule;
 }
 
-// Get cards matching the active Module or Subsection selection
+// Get cards matching the active Module or Concept selection
 function getModuleCards() {
     if (selectedModule === "ALL") {
         return deck;

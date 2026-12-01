@@ -264,5 +264,85 @@ const FLASHCARDS_DATA = [
         section: "Concept 5: Cloud in Real Life",
         front: "Global Expansion Step 2 (Singapore): What key business advantage does AWS provide for Asian expansion?",
         back: "• Speed & Agility: Instead of spending months or years building physical data centers overseas, the company deploys global operations in minutes.\n• Startup Advantage: Levels the playing field by allowing small teams to reach global audiences without massive upfront capital investment."
+    },
+
+
+    // --- Concept 6: Module 1 Summary & IT Controls ---
+    {
+        id: "m1-s1",
+        module: "Module 1: Introduction to the Cloud",
+        section: "Concept 6: Module 1 Summary & IT Controls",
+        front: "Who uses cloud computing and for what types of real-world use cases?",
+        back: "Organizations of every type, size, and industry use the cloud for data backup, disaster recovery, email, virtual desktops, software development/testing, big data analytics, and web apps:\n• Healthcare: Developing personalized patient treatments\n• Financial Services: Real-time fraud detection and prevention\n• Video Game Makers: Delivering online games to millions of global players"
+    },
+    {
+        id: "m1-s2",
+        module: "Module 1: Introduction to the Cloud",
+        section: "Concept 6: Module 1 Summary & IT Controls",
+        front: "Summary of Cloud Benefits: What are the four core benefits highlighted in the Module 1 summary?",
+        back: "1. Agility: Spin up resources in minutes (compute, storage, IoT, ML, analytics) to experiment and go from idea to implementation faster.\n2. Elasticity: Provision only what you need now and scale up or down instantly instead of over-provisioning upfront.\n3. Cost Savings: Trade fixed expenses for lower variable expenses via economies of scale.\n4. Deploy Globally in Minutes: Expand to multiple geographic regions in clicks to reduce latency for end users."
+    },
+    {
+        id: "m1-s3",
+        module: "Module 1: Introduction to the Cloud",
+        section: "Concept 6: Module 1 Summary & IT Controls",
+        front: "How does 'Elasticity' differ from over-provisioning upfront?",
+        back: "Instead of buying excess capacity upfront to handle future peak business activity, elasticity lets you provision only the resources you actually need right now and instantly grow or shrink capacity as demand changes."
+    },
+    {
+        id: "m1-s4",
+        module: "Module 1: Introduction to the Cloud",
+        section: "Concept 6: Module 1 Summary & IT Controls",
+        front: "What are the three main types of cloud computing models?",
+        back: "1. Infrastructure as a Service (IaaS)\n2. Platform as a Service (PaaS)\n3. Software as a Service (SaaS)\nEach provides a different balance of control, flexibility, and management."
+    },
+    {
+        id: "m1-s5",
+        module: "Module 1: Introduction to the Cloud",
+        section: "Concept 6: Module 1 Summary & IT Controls",
+        front: "What is Infrastructure as a Service (IaaS)?",
+        back: "• Provides the basic building blocks for cloud IT: networking features, computers (virtual or dedicated hardware), and data storage space.\n• Gives the highest level of flexibility and management control over IT resources, closely resembling traditional on-premises IT resources."
+    },
+    {
+        id: "m1-s6",
+        module: "Module 1: Introduction to the Cloud",
+        section: "Concept 6: Module 1 Summary & IT Controls",
+        front: "What is Platform as a Service (PaaS)?",
+        back: "• Removes the need to manage underlying infrastructure (hardware and operating systems) so you can focus purely on deploying and managing applications.\n• Eliminates undifferentiated heavy lifting such as resource procurement, capacity planning, software maintenance, and OS patching."
+    },
+    {
+        id: "m1-s7",
+        module: "Module 1: Introduction to the Cloud",
+        section: "Concept 6: Module 1 Summary & IT Controls",
+        front: "What is Software as a Service (SaaS)?",
+        back: "• Provides a complete end-user product run and managed entirely by the service provider (such as web-based email).\n• You do not manage underlying infrastructure or software maintenance—you only focus on how you use the software."
+    },
+    {
+        id: "m1-s8",
+        module: "Module 1: Introduction to the Cloud",
+        section: "Concept 6: Module 1 Summary & IT Controls",
+        front: "Shared Responsibility: What are the customer's responsibilities when using Amazon EC2 (IaaS)?",
+        back: "Because Amazon EC2 is categorized as IaaS, the customer must perform all necessary security configuration and management tasks:\n• Managing and patching the guest operating system (updates & security patches)\n• Managing any installed application software or utilities\n• Configuring the AWS-provided firewall (security group) on each instance"
+    },
+    {
+        id: "m1-s9",
+        module: "Module 1: Introduction to the Cloud",
+        section: "Concept 6: Module 1 Summary & IT Controls",
+        front: "Shared Responsibility: How do responsibilities shift for abstracted services like Amazon S3 and Amazon DynamoDB?",
+        back: "• AWS operates the infrastructure layer, operating system, and platforms while customers access endpoints to store and retrieve data.\n• Customers remain responsible for managing their data (including encryption options), classifying their assets, and using IAM tools to apply appropriate permissions."
+    },
+    {
+        id: "m1-s10",
+        module: "Module 1: Introduction to the Cloud",
+        section: "Concept 6: Module 1 Summary & IT Controls",
+        front: "IT Controls: What are 'Inherited Controls' vs. 'Customer Specific Controls'?",
+        back: "• Inherited Controls: Controls a customer fully inherits from AWS—such as Physical and Environmental controls.\n• Customer Specific Controls: Controls that are solely the customer's responsibility based on the application deployed—such as Service and Communications Protection or Zone Security (routing/zoning data within specific security environments)."
+    },
+    {
+        id: "m1-s11",
+        module: "Module 1: Introduction to the Cloud",
+        section: "Concept 6: Module 1 Summary & IT Controls",
+        front: "IT Controls: What are 'Shared Controls' and what are the three key examples?",
+        back: "Controls that apply to both infrastructure and customer layers in separate contexts:\n1. Patch Management: AWS patches infrastructure flaws; customers patch guest OS and applications.\n2. Configuration Management: AWS configures infrastructure devices; customers configure guest OS, databases, and apps.\n3. Awareness & Training: AWS trains AWS employees; customers train their own employees."
     }
 ];
