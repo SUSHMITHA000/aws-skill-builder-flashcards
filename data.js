@@ -559,7 +559,187 @@ const FLASHCARDS_DATA = [
         section: "Concept 1: Amazon EC2 Overview",
         front: "Use Step: What tasks can you perform once connected to an EC2 instance?",
         back: "• Run commands and host applications\n• Install and configure software\n• Add and manage storage\n• Organize files and perform administrative tasks"
+    },
+
+
+    // --- Concept 2: Amazon EC2 Instance Types ---
+    {
+        id: "m2-c2-1",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 2: Amazon EC2 Instance Types",
+        front: "What are EC2 Instance Families, and what are the 5 main types?",
+        back: "Instance types are grouped into families that offer different combinations of CPU, memory, storage, and networking capacity—just like different coffee machines tailored to specific orders:\n1. General purpose\n2. Compute optimized\n3. Memory optimized\n4. Accelerated computing\n5. Storage optimized",
+        visual: `<div class="w-full max-w-md flex flex-col items-center gap-2">
+            <svg viewBox="0 0 460 115" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+                <rect width="460" height="115" rx="8" fill="#0f172a"/>
+                <line x1="50" y1="46" x2="410" y2="46" stroke="#22c55e" stroke-width="2"/>
+                <g fill="#1e293b" stroke="#6366f1" stroke-width="1.4">
+                    <rect x="12" y="20" width="78" height="58" rx="7"/>
+                    <rect x="101" y="20" width="78" height="58" rx="7"/>
+                    <rect x="191" y="20" width="78" height="58" rx="7"/>
+                    <rect x="281" y="20" width="78" height="58" rx="7"/>
+                    <rect x="370" y="20" width="78" height="58" rx="7"/>
+                </g>
+                <g fill="#6366f1">
+                    <circle cx="51" cy="18" r="9"/><circle cx="140" cy="18" r="9"/><circle cx="230" cy="18" r="9"/><circle cx="320" cy="18" r="9"/><circle cx="409" cy="18" r="9"/>
+                </g>
+                <g fill="#fff" font-size="9" text-anchor="middle" font-weight="bold">
+                    <text x="51" y="21">1</text><text x="140" y="21">2</text><text x="230" y="21">3</text><text x="320" y="21">4</text><text x="409" y="21">5</text>
+                </g>
+                <g fill="#e2e8f0" font-size="8.5" text-anchor="middle" font-weight="600">
+                    <text x="51" y="45">General</text><text x="51" y="56">Purpose</text>
+                    <text x="140" y="45">Compute</text><text x="140" y="56">Optimized</text>
+                    <text x="230" y="45">Memory</text><text x="230" y="56">Optimized</text>
+                    <text x="320" y="45">Accelerated</text><text x="320" y="56">Computing</text>
+                    <text x="409" y="45">Storage</text><text x="409" y="56">Optimized</text>
+                </g>
+                <text x="230" y="100" fill="#94a3b8" font-size="9" text-anchor="middle">Match the instance family to your workload's resource bottleneck</text>
+            </svg>
+            <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-300 hover:bg-amber-500/25 text-xs font-medium transition">
+                AWS Docs: EC2 Instance Type Naming Guide ↗
+            </a>
+        </div>`
+    },
+    {
+        id: "m2-c2-2",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 2: Amazon EC2 Instance Types",
+        front: "1. General Purpose Instances: What do they provide and when should you use them?",
+        back: "• Resource Balance: Provides a balanced mix of compute, memory, and networking resources.\n• Best Use Cases: Web services, code repositories, and diverse workloads—or as a starting point when you are unsure how a workload will perform ahead of time.",
+        visual: `<svg viewBox="0 0 460 110" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="110" rx="8" fill="#0f172a"/>
+            <rect x="20" y="20" width="130" height="70" rx="8" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5"/>
+            <text x="85" y="51" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">General Purpose</text>
+            <text x="85" y="66" fill="#93c5fd" font-size="8.5" text-anchor="middle">Balanced Resources</text>
+            <g fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.2">
+                <rect x="175" y="16" width="85" height="34" rx="6"/>
+                <rect x="270" y="16" width="85" height="34" rx="6"/>
+                <rect x="365" y="16" width="80" height="34" rx="6"/>
+                <rect x="175" y="60" width="270" height="32" rx="6" fill="#172554"/>
+            </g>
+            <g fill="#dbeafe" font-size="9" text-anchor="middle" font-weight="600">
+                <text x="217" y="37">Equal CPU</text>
+                <text x="312" y="37">Equal RAM</text>
+                <text x="405" y="37">Equal Net</text>
+                <text x="310" y="80" fill="#93c5fd">Ideal for: Web Services • Code Repos • Uncertain Workloads</text>
+            </g>
+        </svg>`
+    },
+    {
+        id: "m2-c2-3",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 2: Amazon EC2 Instance Types",
+        front: "2. Compute Optimized Instances: What workloads are they designed for?",
+        back: "• Resource Focus: High ratio of compute power (CPU) for compute-intensive tasks.\n• Best Use Cases: Gaming servers, high-performance computing (HPC), machine learning tasks, and scientific modeling.",
+        visual: `<svg viewBox="0 0 460 110" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="110" rx="8" fill="#0f172a"/>
+            <rect x="20" y="20" width="145" height="70" rx="8" fill="#1e293b" stroke="#ff9900" stroke-width="1.6"/>
+            <text x="92" y="51" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">Compute Optimized</text>
+            <text x="92" y="66" fill="#fcd34d" font-size="8.5" text-anchor="middle">High-Performance CPU</text>
+            <g fill="#431407" stroke="#fb923c" stroke-width="1.2">
+                <rect x="185" y="16" width="125" height="34" rx="6"/>
+                <rect x="320" y="16" width="125" height="34" rx="6"/>
+                <rect x="185" y="58" width="125" height="34" rx="6"/>
+                <rect x="320" y="58" width="125" height="34" rx="6"/>
+            </g>
+            <g fill="#fed7aa" font-size="9.5" text-anchor="middle" font-weight="600">
+                <text x="247" y="37">Gaming Servers</text>
+                <text x="382" y="37">HPC Workloads</text>
+                <text x="247" y="79">Machine Learning</text>
+                <text x="382" y="79">Scientific Modeling</text>
+            </g>
+        </svg>`
+    },
+    {
+        id: "m2-c2-4",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 2: Amazon EC2 Instance Types",
+        front: "3. Memory Optimized Instances: What workloads are they designed for?",
+        back: "• Resource Focus: Fast performance for workloads that process large datasets directly in memory (RAM).\n• Best Use Cases: Large in-memory databases, real-time big data analytics, and memory-heavy processing tasks.",
+        visual: `<svg viewBox="0 0 460 110" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="110" rx="8" fill="#0f172a"/>
+            <rect x="20" y="20" width="145" height="70" rx="8" fill="#1e293b" stroke="#2dd4bf" stroke-width="1.6"/>
+            <text x="92" y="51" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">Memory Optimized</text>
+            <text x="92" y="66" fill="#5eead4" font-size="8.5" text-anchor="middle">High RAM Capacity</text>
+            <g fill="#134e4a" stroke="#2dd4bf" stroke-width="1.2">
+                <rect x="185" y="16" width="260" height="22" rx="5"/>
+                <rect x="185" y="44" width="260" height="22" rx="5"/>
+                <rect x="185" y="72" width="260" height="22" rx="5"/>
+            </g>
+            <g fill="#ccfbf1" font-size="9.5" text-anchor="middle" font-weight="600">
+                <text x="315" y="31">Processing Large Datasets in Memory</text>
+                <text x="315" y="59">High-Speed Data Analytics</text>
+                <text x="315" y="87">In-Memory Databases</text>
+            </g>
+        </svg>`
+    },
+    {
+        id: "m2-c2-5",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 2: Amazon EC2 Instance Types",
+        front: "4. Accelerated Computing Instances: How do they work and what are their use cases?",
+        back: "• How They Work: Use hardware accelerators (co-processors like GPUs) to perform specialized functions far more efficiently than software running on standard CPUs.\n• Best Use Cases: Floating-point number calculations, graphics processing, machine learning, and data pattern matching.",
+        visual: `<svg viewBox="0 0 460 110" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="110" rx="8" fill="#0f172a"/>
+            <rect x="20" y="18" width="155" height="74" rx="8" fill="#312e81" stroke="#818cf8" stroke-width="1.6"/>
+            <text x="97" y="47" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">Accelerated Computing</text>
+            <text x="97" y="62" fill="#c7d2fe" font-size="8.5" text-anchor="middle">Hardware Co-Processors</text>
+            <text x="97" y="75" fill="#a5b4fc" font-size="8.5" text-anchor="middle">(e.g., GPUs)</text>
+            <g fill="#1e1b4b" stroke="#818cf8" stroke-width="1.2">
+                <rect x="195" y="16" width="250" height="22" rx="5"/>
+                <rect x="195" y="44" width="250" height="22" rx="5"/>
+                <rect x="195" y="72" width="250" height="22" rx="5"/>
+            </g>
+            <g fill="#e0e7ff" font-size="9.5" text-anchor="middle" font-weight="600">
+                <text x="320" y="31">Floating-Point Calculations</text>
+                <text x="320" y="59">Graphics Processing &amp; Machine Learning</text>
+                <text x="320" y="87">Data Pattern Matching</text>
+            </g>
+        </svg>`
+    },
+    {
+        id: "m2-c2-6",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 2: Amazon EC2 Instance Types",
+        front: "5. Storage Optimized Instances: What workloads are they designed for?",
+        back: "• Resource Focus: High performance and fast read/write I/O for locally stored data.\n• Best Use Cases: Large databases, data warehousing, and I/O-intensive applications.",
+        visual: `<svg viewBox="0 0 460 110" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="110" rx="8" fill="#0f172a"/>
+            <rect x="20" y="20" width="145" height="70" rx="8" fill="#1e293b" stroke="#4ade80" stroke-width="1.6"/>
+            <text x="92" y="51" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">Storage Optimized</text>
+            <text x="92" y="66" fill="#86efac" font-size="8.5" text-anchor="middle">High Local Storage I/O</text>
+            <g fill="#14532d" stroke="#4ade80" stroke-width="1.2">
+                <rect x="185" y="16" width="260" height="22" rx="5"/>
+                <rect x="185" y="44" width="260" height="22" rx="5"/>
+                <rect x="185" y="72" width="260" height="22" rx="5"/>
+            </g>
+            <g fill="#dcfce7" font-size="9.5" text-anchor="middle" font-weight="600">
+                <text x="315" y="31">Large Local Databases</text>
+                <text x="315" y="59">Data Warehousing</text>
+                <text x="315" y="87">High-Speed I/O-Intensive Applications</text>
+            </g>
+        </svg>`
+    },
+    {
+        id: "m2-c2-7",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 2: Amazon EC2 Instance Types",
+        front: "How should you choose an EC2 Instance Size, and are you locked into your initial choice?",
+        back: "• Balancing Performance & Cost: Larger instance sizes provide more CPU, memory, and storage, but cost more—pick a size that meets performance needs without paying for unused capacity.\n• Flexibility to Pivot: You are NOT locked in; if an instance type or size doesn't deliver the performance you need, you can quickly change or resize it in the cloud."
+    },
+    {
+        id: "m2-c2-8",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 2: Amazon EC2 Instance Types",
+        front: "Where can you check official AWS EC2 instance type naming conventions?",
+        back: "AWS organizes instance names by family, generation, processor/capabilities, and size (e.g., m5.large). Click the reference link below to explore AWS's official naming guide.",
+        visual: `<div class="w-full max-w-md flex justify-center pt-1">
+            <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-200 hover:bg-amber-500/30 text-xs font-semibold transition">
+                Open AWS EC2 Instance Type Names Documentation ↗
+            </a>
+        </div>`
     }
+
 
 
 ];
