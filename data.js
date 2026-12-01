@@ -1213,7 +1213,143 @@ const FLASHCARDS_DATA = [
             </g>
             <text x="376" y="114" fill="#94a3b8" font-size="8.5" text-anchor="middle">Scale-out headroom</text>
         </svg>`
+    },
+
+
+
+
+    // --- Concept 7: Directing Traffic with Elastic Load Balancing ---
+    {
+        id: "m2-c7-1",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 7: Directing Traffic with Elastic Load Balancing",
+        front: "What is Elastic Load Balancing (ELB), and why is it 'elastic'?",
+        back: "• Elastic Load Balancing (ELB): A Regional, managed AWS service that automatically distributes incoming internal or external application traffic across multiple targets (such as EC2 instances) so no single instance is overwhelmed or sitting idle.\n• Why 'Elastic': Automatically scales up or down in response to traffic volume without adding to your hourly costs—and AWS handles patching, upgrades, failover, and maintenance.",
+        visual: `<svg viewBox="0 0 460 130" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="130" rx="8" fill="#0f172a"/>
+            <rect x="18" y="42" width="95" height="46" rx="8" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5"/>
+            <text x="65" y="63" fill="#fff" font-size="10.5" text-anchor="middle" font-weight="bold">Incoming</text>
+            <text x="65" y="77" fill="#93c5fd" font-size="9" text-anchor="middle">Traffic</text>
+            <path d="M115 65 H155 M149 60 L155 65 L149 70" stroke="#38bdf8" stroke-width="2" fill="none"/>
+            <rect x="160" y="34" width="110" height="62" rx="9" fill="#3b0764" stroke="#c084fc" stroke-width="1.8"/>
+            <text x="215" y="61" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">ELB</text>
+            <text x="215" y="76" fill="#e9d5ff" font-size="8.5" text-anchor="middle">Single Entry URL</text>
+            <path d="M272 52 L322 28 M272 65 H322 M272 78 L322 102" stroke="#2dd4bf" stroke-width="1.8" fill="none"/>
+            <g fill="#134e4a" stroke="#2dd4bf" stroke-width="1.3">
+                <rect x="326" y="14" width="116" height="26" rx="6"/>
+                <rect x="326" y="52" width="116" height="26" rx="6"/>
+                <rect x="326" y="90" width="116" height="26" rx="6"/>
+            </g>
+            <g fill="#ccfbf1" font-size="9.5" text-anchor="middle" font-weight="600">
+                <text x="384" y="31">EC2 Instance 1</text>
+                <text x="384" y="69">EC2 Instance 2</text>
+                <text x="384" y="107">EC2 Instance 3</text>
+            </g>
+        </svg>`
+    },
+    {
+        id: "m2-c7-2",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 7: Directing Traffic with Elastic Load Balancing",
+        front: "How does ELB decouple multi-tier applications (e.g., frontend and backend tiers)?",
+        back: "Without ELB, every frontend instance must track every backend instance's address whenever instances scale up or down. With ELB:\n• ELB sits between tiers as a single Regional URL.\n• Frontend instances send all requests to the ELB URL.\n• When new backend instances launch, they register with ELB automatically—allowing each tier to scale independently without notifying the other tier."
+    },
+    {
+        id: "m2-c7-3",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 7: Directing Traffic with Elastic Load Balancing",
+        front: "What are the three main benefits of Elastic Load Balancing (ELB)?",
+        back: "1. Efficient Traffic Distribution: Evenly spreads incoming requests across healthy instances so no single server gets overloaded.\n2. Automatic Scaling: Dynamically scales load balancing capacity up or down as traffic fluctuates.\n3. Simplified Management: AWS manages patching, upgrades, maintenance, and failover out of the box after a one-time configuration.",
+        visual: `<svg viewBox="0 0 460 115" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="115" rx="8" fill="#0f172a"/>
+            <g fill="#1e293b" stroke="#2dd4bf" stroke-width="1.5">
+                <rect x="16" y="18" width="132" height="78" rx="8"/>
+                <rect x="164" y="18" width="132" height="78" rx="8" stroke="#ff9900"/>
+                <rect x="312" y="18" width="132" height="78" rx="8" stroke="#818cf8"/>
+            </g>
+            <g fill="#fff" font-size="10" text-anchor="middle" font-weight="bold">
+                <text x="82" y="45">1. Efficient Traffic</text><text x="82" y="58">Distribution</text>
+                <text x="230" y="45">2. Automatic</text><text x="230" y="58">Scaling</text>
+                <text x="378" y="45">3. Simplified</text><text x="378" y="58">Management</text>
+            </g>
+            <g fill="#94a3b8" font-size="8.5" text-anchor="middle">
+                <text x="82" y="78">No overloaded servers</text>
+                <text x="230" y="78">Matches traffic spikes</text>
+                <text x="378" y="78">AWS handles patching</text>
+            </g>
+        </svg>`
+    },
+    {
+        id: "m2-c7-4",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 7: Directing Traffic with Elastic Load Balancing",
+        front: "What are the 4 ELB routing methods and how does each route traffic?",
+        back: "1. Round Robin: Distributes traffic evenly across all available servers in a cyclic order (1 → 2 → 3 → 1...).\n2. Least Connections: Routes traffic to the server with the fewest active connections to maintain a balanced load.\n3. IP Hash: Uses the client's IP address to consistently route traffic from that user to the same server.\n4. Least Response Time: Directs traffic to the server with the fastest response time (lowest latency).",
+        visual: `<svg viewBox="0 0 460 135" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="135" rx="8" fill="#0f172a"/>
+            <g fill="#1e293b" stroke="#38bdf8" stroke-width="1.3">
+                <rect x="14" y="14" width="208" height="48" rx="7"/>
+                <rect x="238" y="14" width="208" height="48" rx="7" stroke="#2dd4bf"/>
+                <rect x="14" y="72" width="208" height="48" rx="7" stroke="#818cf8"/>
+                <rect x="238" y="72" width="208" height="48" rx="7" stroke="#ff9900"/>
+            </g>
+            <g fill="#fff" font-size="10.5" text-anchor="middle" font-weight="bold">
+                <text x="118" y="34">1. Round Robin</text>
+                <text x="342" y="34">2. Least Connections</text>
+                <text x="118" y="92">3. IP Hash</text>
+                <text x="342" y="92">4. Least Response Time</text>
+            </g>
+            <g fill="#94a3b8" font-size="8.5" text-anchor="middle">
+                <text x="118" y="49">Cyclic turn-by-turn across servers</text>
+                <text x="342" y="49">Server with fewest active requests</text>
+                <text x="118" y="107">Sticky routing via client IP address</text>
+                <text x="342" y="107">Fastest server (e.g., 35ms vs 185ms)</text>
+            </g>
+        </svg>`
+    },
+    {
+        id: "m2-c7-5",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 7: Directing Traffic with Elastic Load Balancing",
+        front: "How do Elastic Load Balancing (ELB) and Amazon EC2 Auto Scaling work together?",
+        back: "• Distinct Services Working in Tandem: ELB acts as the single point of contact for incoming traffic, while the Auto Scaling group adjusts the number of EC2 instances behind it.\n• Automatic Registration & Health Checks: As Auto Scaling launches new instances during traffic surges, ELB automatically distributes traffic to them—and stops sending traffic to overloaded or unhealthy instances.",
+        visual: `<svg viewBox="0 0 460 140" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="140" rx="8" fill="#0f172a"/>
+            <!-- Users & ELB -->
+            <rect x="14" y="46" width="66" height="48" rx="7" fill="#1e293b" stroke="#60a5fa" stroke-width="1.3"/>
+            <text x="47" y="68" fill="#fff" font-size="9.5" text-anchor="middle" font-weight="bold">Patients</text>
+            <text x="47" y="81" fill="#93c5fd" font-size="8" text-anchor="middle">Peak Traffic</text>
+            <path d="M82 70 H108" stroke="#38bdf8" stroke-width="2"/>
+            <rect x="110" y="42" width="76" height="56" rx="8" fill="#3b0764" stroke="#c084fc" stroke-width="1.6"/>
+            <text x="148" y="68" fill="#fff" font-size="10.5" text-anchor="middle" font-weight="bold">ELB</text>
+            <text x="148" y="81" fill="#e9d5ff" font-size="8" text-anchor="middle">Routes Load</text>
+            <!-- ASG Box -->
+            <rect x="208" y="12" width="238" height="116" rx="8" fill="#1e293b" stroke="#ff9900" stroke-dasharray="4 3" stroke-width="1.5"/>
+            <text x="327" y="28" fill="#fcd34d" font-size="9.5" text-anchor="middle" font-weight="bold">Auto Scaling Group</text>
+            <path d="M188 70 H218 M218 48 V94 M218 48 H232 M218 70 H232 M218 94 H232" stroke="#22c55e" stroke-width="1.6" fill="none"/>
+            <path d="M218 94 V112 H232" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="3 2" fill="none"/>
+            <g fill="#14532d" stroke="#4ade80" stroke-width="1.2">
+                <rect x="235" y="37" width="196" height="17" rx="4"/>
+                <rect x="235" y="59" width="196" height="17" rx="4"/>
+                <rect x="235" y="81" width="196" height="17" rx="4"/>
+            </g>
+            <rect x="235" y="103" width="196" height="17" rx="4" fill="#450a0a" stroke="#f87171" stroke-width="1.2"/>
+            <g fill="#dcfce7" font-size="8.5" text-anchor="middle" font-weight="600">
+                <text x="333" y="49">EC2 Instance 1 — Healthy ✓</text>
+                <text x="333" y="71">EC2 Instance 2 — Healthy ✓</text>
+                <text x="333" y="93">EC2 Instance 3 — Scaled Out ✓</text>
+                <text x="333" y="115" fill="#fecaca">EC2 Instance 4 — Unhealthy ✕ (Traffic Blocked)</text>
+            </g>
+        </svg>`
+    },
+    {
+        id: "m2-c7-6",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 7: Directing Traffic with Elastic Load Balancing",
+        front: "Healthcare Portal Use Case: How do ELB and Auto Scaling handle daily patient traffic?",
+        back: "1. Low-Demand (Early Morning): Auto Scaling keeps minimal web servers running to match low appointment/record traffic; ELB distributes requests across them.\n2. High-Demand (Peak Hours): Auto Scaling automatically launches additional EC2 instances to handle the surge.\n3. Load Balancing & Resilience: ELB routes new requests to less busy servers and avoids unhealthy instances so patients never experience timeouts."
     }
+
 
 
 
