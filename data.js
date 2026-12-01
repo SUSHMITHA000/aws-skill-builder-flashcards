@@ -352,13 +352,142 @@ const FLASHCARDS_DATA = [
     // MODULE 2: COMPUTE IN THE CLOUD
     // =====================================================================
 
-    // --- Concept 1: How Amazon EC2 Works ---
+    // --- Concept 1: Amazon EC2 Overview ---
     {
         id: "m2-c1-1",
         module: "Module 2: Compute in the Cloud",
-        section: "Concept 1: How Amazon EC2 Works",
+        section: "Concept 1: Amazon EC2 Overview",
+        front: "What is 'Compute' in the cloud, and what is Amazon EC2?",
+        back: "• Compute: The processing power needed to run applications, manage data, and perform calculations—delivered on-demand as virtual machines over the internet.\n• Amazon EC2 (Elastic Compute Cloud): AWS's resizable virtual server service that provides raw compute capacity (called EC2 instances) in the cloud."
+    },
+    {
+        id: "m2-c1-2",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 1: Amazon EC2 Overview",
+        front: "How does the Client/Server model apply to Amazon EC2?",
+        back: "Just like a customer ordering from a coffee shop employee, a client sends a request over the network to an EC2 instance (the server), the EC2 instance processes the work, and sends back a response (used in web apps, healthcare, manufacturing, insurance, and video streaming).",
+        visual: `<svg viewBox="0 0 460 120" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="120" rx="8" fill="#0f172a"/>
+            <rect x="25" y="30" width="120" height="60" rx="8" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5"/>
+            <text x="85" y="57" fill="#fff" font-size="12" text-anchor="middle" font-weight="bold">Client</text>
+            <text x="85" y="73" fill="#93c5fd" font-size="9" text-anchor="middle">User / App</text>
+            <rect x="315" y="30" width="120" height="60" rx="8" fill="#1e293b" stroke="#ff9900" stroke-width="1.5"/>
+            <text x="375" y="57" fill="#fff" font-size="12" text-anchor="middle" font-weight="bold">EC2 Instance</text>
+            <text x="375" y="73" fill="#fcd34d" font-size="9" text-anchor="middle">Virtual Server</text>
+            <path d="M150 47 H308 M302 42 L308 47 L302 52" stroke="#2dd4bf" stroke-width="1.8" fill="none"/>
+            <text x="230" y="40" fill="#5eead4" font-size="9" text-anchor="middle">1. Sends Request</text>
+            <path d="M310 73 H152 M158 68 L152 73 L158 78" stroke="#ff9900" stroke-width="1.8" fill="none"/>
+            <text x="230" y="88" fill="#fdba74" font-size="9" text-anchor="middle">2. Processes &amp; Responds</text>
+        </svg>`
+    },
+    {
+        id: "m2-c1-3",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 1: Amazon EC2 Overview",
+        front: "What are the 4 manual challenges of running traditional on-premises servers?",
+        back: "1. Spend money upfront to purchase hardware.\n2. Wait for the servers to be delivered to you.\n3. Install the servers in your physical data center.\n4. Make all the necessary configurations.\n(Result: Time-consuming, costly, and locks you into fixed capacity.)",
+        visual: `<svg viewBox="0 0 460 130" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="130" rx="8" fill="#0f172a"/>
+            <text x="230" y="20" fill="#fca5a5" font-size="10" text-anchor="middle" font-weight="bold">Traditional On-Premises Bottlenecks</text>
+            <g fill="#1e293b" stroke="#f87171" stroke-width="1.3">
+                <rect x="12" y="34" width="96" height="68" rx="8"/>
+                <rect x="125" y="34" width="96" height="68" rx="8"/>
+                <rect x="238" y="34" width="96" height="68" rx="8"/>
+                <rect x="351" y="34" width="96" height="68" rx="8"/>
+            </g>
+            <g fill="#fff" font-size="10" text-anchor="middle" font-weight="600">
+                <text x="60" y="60">1. Buy Upfront</text>
+                <text x="173" y="60">2. Wait Delivery</text>
+                <text x="286" y="60">3. Rack &amp; Install</text>
+                <text x="399" y="60">4. Configure</text>
+            </g>
+            <g fill="#94a3b8" font-size="8.5" text-anchor="middle">
+                <text x="60" y="78">High CapEx</text>
+                <text x="173" y="78">Weeks/Months</text>
+                <text x="286" y="78">Data Center</text>
+                <text x="399" y="78">Fixed Capacity</text>
+            </g>
+            <path d="M110 68 H123 M223 68 H236 M336 68 H349" stroke="#f87171" stroke-width="1.8"/>
+            <text x="230" y="118" fill="#94a3b8" font-size="9" text-anchor="middle">Slow, rigid, and expensive before running a single app</text>
+        </svg>`
+    },
+    {
+        id: "m2-c1-4",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 1: Amazon EC2 Overview",
+        front: "What are the key benefits of using Amazon EC2 over on-premises servers?",
+        back: "• Provision and launch EC2 instances within minutes.\n• Pay only for compute time used while an instance is running (NOT when stopped or terminated).\n• Scale up or down dynamically based on demand.\n• Stop or terminate instances as soon as a workload finishes.",
+        visual: `<svg viewBox="0 0 460 135" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="135" rx="8" fill="#0f172a"/>
+            <circle cx="230" cy="68" r="34" fill="#1e293b" stroke="#ff9900" stroke-width="2"/>
+            <text x="230" y="65" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">Amazon</text>
+            <text x="230" y="79" fill="#ff9900" font-size="11" text-anchor="middle" font-weight="bold">EC2</text>
+            <g stroke="#2dd4bf" stroke-width="1.4">
+                <line x1="196" y1="56" x2="145" y2="38"/>
+                <line x1="264" y1="56" x2="315" y2="38"/>
+                <line x1="196" y1="80" x2="145" y2="98"/>
+                <line x1="264" y1="80" x2="315" y2="98"/>
+            </g>
+            <g fill="#134e4a" stroke="#2dd4bf" stroke-width="1.2">
+                <rect x="15" y="16" width="130" height="38" rx="7"/>
+                <rect x="315" y="16" width="130" height="38" rx="7"/>
+                <rect x="15" y="82" width="130" height="38" rx="7"/>
+                <rect x="315" y="82" width="130" height="38" rx="7"/>
+            </g>
+            <g fill="#ccfbf1" font-size="9.5" text-anchor="middle" font-weight="600">
+                <text x="80" y="33">Launch in Minutes</text>
+                <text x="80" y="45" fill="#99f6e4" font-size="8">No upfront hardware</text>
+                <text x="380" y="33">Scale Up or Down</text>
+                <text x="380" y="45" fill="#99f6e4" font-size="8">Match real-time demand</text>
+                <text x="80" y="99">Pay Only When Running</text>
+                <text x="80" y="111" fill="#99f6e4" font-size="8">$0 compute when stopped</text>
+                <text x="380" y="99">Stop Anytime</text>
+                <text x="380" y="111" fill="#99f6e4" font-size="8">No long-term lock-in</text>
+            </g>
+        </svg>`
+    },
+    {
+        id: "m2-c1-5",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 1: Amazon EC2 Overview",
+        front: "What are 'Multi-tenancy' and the 'Hypervisor' in Amazon EC2?",
+        back: "• Multi-tenancy: Multiple virtual machines (EC2 instances) share the same underlying physical host machine.\n• Hypervisor: Virtualization software running on the host machine that isolates each VM from neighbors while securely sharing host CPU and memory.\n• Note: AWS manages the physical host, hypervisor, and instance-to-instance isolation.",
+        visual: `<svg viewBox="0 0 460 135" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="135" rx="8" fill="#0f172a"/>
+            <g fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.4">
+                <rect x="30" y="14" width="120" height="40" rx="7"/>
+                <rect x="170" y="14" width="120" height="40" rx="7"/>
+                <rect x="310" y="14" width="120" height="40" rx="7"/>
+            </g>
+            <g fill="#fff" font-size="10.5" text-anchor="middle" font-weight="bold">
+                <text x="90" y="33">EC2 Instance A</text>
+                <text x="230" y="33">EC2 Instance B</text>
+                <text x="370" y="33">EC2 Instance C</text>
+            </g>
+            <g fill="#bfdbfe" font-size="8.5" text-anchor="middle">
+                <text x="90" y="46">Isolated VM</text>
+                <text x="230" y="46">Isolated VM</text>
+                <text x="370" y="46">Isolated VM</text>
+            </g>
+            <rect x="30" y="62" width="400" height="26" rx="6" fill="#312e81" stroke="#818cf8" stroke-width="1.4"/>
+            <text x="230" y="79" fill="#e0e7ff" font-size="10.5" text-anchor="middle" font-weight="bold">Hypervisor (Resource Sharing &amp; Strict Isolation — Managed by AWS)</text>
+            <rect x="30" y="95" width="400" height="26" rx="6" fill="#1e293b" stroke="#ff9900" stroke-width="1.4"/>
+            <text x="230" y="112" fill="#fed7aa" font-size="10.5" text-anchor="middle" font-weight="bold">Shared Physical Host Hardware (Multi-Tenancy)</text>
+        </svg>`
+    },
+    {
+        id: "m2-c1-6",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 1: Amazon EC2 Overview",
+        front: "What is 'Vertical Scaling' in Amazon EC2, and what else can you customize on an instance?",
+        back: "• Vertical Scaling: Resizing an EC2 instance to make it bigger or smaller (adding or reducing CPU and memory/RAM) as your workload changes.\n• Full Control: Choose Linux or Windows OS, install custom/third-party software or databases, and configure networking (public or private access)."
+    },
+    {
+        id: "m2-c1-7",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 1: Amazon EC2 Overview",
         front: "EC2 Workflow: What are the three main steps involved in using an Amazon EC2 instance?",
-        back: "1. Launch an instance: Choose an AMI and instance type.\n2. Connect to the instance: Access it using SSH, RDP, or AWS Systems Manager.\n3. Use the instance: Run commands, install software, manage files, and perform tasks.",
+        back: "1. Launch an instance: Choose an AMI and instance type.\n2. Connect to the instance: Access it using SSH, RDP, or AWS Systems Manager.\n3. Use the instance: Run commands, install software, add storage, and organize files.",
         visual: `<svg viewBox="0 0 460 145" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
             <rect width="460" height="145" rx="8" fill="#0f172a"/>
             <rect x="12" y="35" width="125" height="75" rx="9" fill="#1e293b" stroke="#ff9900" stroke-width="1.5"/>
@@ -382,90 +511,55 @@ const FLASHCARDS_DATA = [
         </svg>`
     },
     {
-        id: "m2-c1-2",
+        id: "m2-c1-8",
         module: "Module 2: Compute in the Cloud",
-        section: "Concept 1: How Amazon EC2 Works",
-        front: "Launch Step 1: What is an Amazon Machine Image (AMI)?",
-        back: "An AMI is a template used to launch an EC2 instance. It defines the operating system and can include pre-installed software.",
-        visual: `<svg viewBox="0 0 460 140" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
-            <rect width="460" height="140" rx="8" fill="#0f172a"/>
-            <rect x="145" y="15" width="170" height="45" rx="8" fill="#312e81" stroke="#818cf8" stroke-width="1.5"/>
-            <text x="230" y="34" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">AMI Template</text>
-            <text x="230" y="49" fill="#c7d2fe" font-size="9" text-anchor="middle">OS + Optional Software</text>
-            <path d="M230 60 V78 M230 78 H90 V94 M230 78 V94 M230 78 H370 V94" stroke="#ff9900" stroke-width="1.5" fill="none"/>
-            <g fill="#1e293b" stroke="#ff9900">
-                <rect x="35" y="94" width="110" height="30" rx="6"/>
-                <rect x="175" y="94" width="110" height="30" rx="6"/>
-                <rect x="315" y="94" width="110" height="30" rx="6"/>
-            </g>
-            <g fill="#fff" font-size="10" text-anchor="middle">
-                <text x="90" y="113">Instance 1</text>
-                <text x="230" y="113">Instance 2</text>
-                <text x="370" y="113">Instance 3</text>
-            </g>
-        </svg>`
-    },
-    {
-        id: "m2-c1-3",
-        module: "Module 2: Compute in the Cloud",
-        section: "Concept 1: How Amazon EC2 Works",
-        front: "Launch Step 2: What does an EC2 instance type determine?",
-        back: "It determines the hardware resources available, including CPU, memory (RAM), and network performance. Choose based on your workload.",
+        section: "Concept 1: Amazon EC2 Overview",
+        front: "Launch Step: What is an Amazon Machine Image (AMI) vs. an Instance Type?",
+        back: "• Amazon Machine Image (AMI): A template used to launch an EC2 instance; defines the operating system (Linux/Windows) and can include pre-installed software.\n• Instance Type: Determines the underlying hardware resources allocated to the instance—specifically CPU, memory (RAM), and network performance.",
         visual: `<svg viewBox="0 0 460 135" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
             <rect width="460" height="135" rx="8" fill="#0f172a"/>
-            <rect x="150" y="12" width="160" height="38" rx="7" fill="#1e293b" stroke="#ff9900" stroke-width="1.5"/>
-            <text x="230" y="35" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">EC2 Instance Type</text>
-            <path d="M230 50 V70 M230 70 H85 V85 M230 70 V85 M230 70 H375 V85" stroke="#2dd4bf" stroke-width="1.5" fill="none"/>
-            <g fill="#134e4a" stroke="#2dd4bf">
-                <rect x="35" y="85" width="100" height="35" rx="6"/>
-                <rect x="180" y="85" width="100" height="35" rx="6"/>
-                <rect x="325" y="85" width="100" height="35" rx="6"/>
-            </g>
-            <g fill="#ccfbf1" font-size="12" text-anchor="middle" font-weight="600">
-                <text x="85" y="107">CPU</text>
-                <text x="230" y="107">Memory</text>
-                <text x="375" y="107">Network</text>
-            </g>
+            <rect x="25" y="16" width="185" height="44" rx="8" fill="#312e81" stroke="#818cf8" stroke-width="1.5"/>
+            <text x="117" y="35" fill="#fff" font-size="11.5" text-anchor="middle" font-weight="bold">1. Choose AMI</text>
+            <text x="117" y="49" fill="#c7d2fe" font-size="9" text-anchor="middle">OS + Pre-installed Software</text>
+            <rect x="250" y="16" width="185" height="44" rx="8" fill="#134e4a" stroke="#2dd4bf" stroke-width="1.5"/>
+            <text x="342" y="35" fill="#fff" font-size="11.5" text-anchor="middle" font-weight="bold">2. Choose Instance Type</text>
+            <text x="342" y="49" fill="#99f6e4" font-size="9" text-anchor="middle">CPU + Memory + Network</text>
+            <path d="M117 60 V75 H342 V60 M230 75 V90" stroke="#ff9900" stroke-width="1.6" fill="none"/>
+            <rect x="135" y="90" width="190" height="32" rx="7" fill="#1e293b" stroke="#ff9900" stroke-width="1.5"/>
+            <text x="230" y="110" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">Running EC2 Instance</text>
         </svg>`
     },
     {
-        id: "m2-c1-4",
+        id: "m2-c1-9",
         module: "Module 2: Compute in the Cloud",
-        section: "Concept 1: How Amazon EC2 Works",
-        front: "Connect Step: How do administrators connect to Linux and Windows EC2 instances?",
-        back: "• Linux: SSH (Secure Shell).\n• Windows: RDP (Remote Desktop Protocol).\nThese allow administrators to remotely access and manage instances.",
+        section: "Concept 1: Amazon EC2 Overview",
+        front: "Connect Step: How do users, administrators, and applications connect to an EC2 instance?",
+        back: "• Linux Instances: Connect via SSH (Secure Shell).\n• Windows Instances: Connect via RDP (Remote Desktop Protocol).\n• Simplified Access: Use AWS Systems Manager for secure, browser/CLI-based access without managing open SSH/RDP ports.\n• Applications: Interact with services running on the instance over the network.",
         visual: `<svg viewBox="0 0 460 140" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
             <rect width="460" height="140" rx="8" fill="#0f172a"/>
             <rect x="145" y="12" width="170" height="35" rx="7" fill="#1e293b" stroke="#818cf8" stroke-width="1.5"/>
-            <text x="230" y="34" fill="#fff" font-size="12" text-anchor="middle" font-weight="bold">Administrator</text>
-            <path d="M230 47 V65 H110 V80 M230 65 H350 V80" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
-            <rect x="35" y="80" width="150" height="45" rx="7" fill="#14532d" stroke="#4ade80"/>
-            <rect x="275" y="80" width="150" height="45" rx="7" fill="#1e3a8a" stroke="#60a5fa"/>
-            <g fill="#fff" font-size="12" text-anchor="middle" font-weight="bold">
-                <text x="110" y="99">Linux</text>
-                <text x="350" y="99">Windows</text>
+            <text x="230" y="34" fill="#fff" font-size="12" text-anchor="middle" font-weight="bold">User / Administrator</text>
+            <path d="M230 47 V63 M80 63 H380 M80 63 V78 M230 63 V78 M380 63 V78" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+            <rect x="20" y="78" width="120" height="46" rx="7" fill="#14532d" stroke="#4ade80"/>
+            <rect x="170" y="78" width="120" height="46" rx="7" fill="#1e3a8a" stroke="#60a5fa"/>
+            <rect x="320" y="78" width="120" height="46" rx="7" fill="#431407" stroke="#fb923c"/>
+            <g fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">
+                <text x="80" y="98">Linux</text>
+                <text x="230" y="98">Windows</text>
+                <text x="380" y="98">Systems Mgr</text>
             </g>
-            <g fill="#bbf7d0" font-size="10" text-anchor="middle">
-                <text x="110" y="114">SSH</text>
-            </g>
-            <g fill="#bfdbfe" font-size="10" text-anchor="middle">
-                <text x="350" y="114">RDP</text>
-            </g>
+            <text x="80" y="114" fill="#bbf7d0" font-size="9.5" text-anchor="middle">SSH</text>
+            <text x="230" y="114" fill="#bfdbfe" font-size="9.5" text-anchor="middle">RDP</text>
+            <text x="380" y="114" fill="#fed7aa" font-size="9.5" text-anchor="middle">Secure Session</text>
         </svg>`
     },
     {
-        id: "m2-c1-5",
+        id: "m2-c1-10",
         module: "Module 2: Compute in the Cloud",
-        section: "Concept 1: How Amazon EC2 Works",
-        front: "What is AWS Systems Manager used for when accessing EC2 instances?",
-        back: "It provides a secure and simplified way to access and manage EC2 instances without relying only on traditional SSH or RDP connections."
-    },
-    {
-        id: "m2-c1-6",
-        module: "Module 2: Compute in the Cloud",
-        section: "Concept 1: How Amazon EC2 Works",
-        front: "Use Step: What can you do after connecting to an EC2 instance?",
-        back: "• Run commands and applications.\n• Install or configure software.\n• Add and manage storage.\n• Organize files and perform administrative tasks."
+        section: "Concept 1: Amazon EC2 Overview",
+        front: "Use Step: What tasks can you perform once connected to an EC2 instance?",
+        back: "• Run commands and host applications\n• Install and configure software\n• Add and manage storage\n• Organize files and perform administrative tasks"
     }
+
 
 ];
