@@ -1098,7 +1098,123 @@ const FLASHCARDS_DATA = [
         section: "Concept 5: Amazon EC2 Pricing",
         front: "Quick Scenario Match: Which EC2 pricing option fits each workload?",
         back: "• Testing/short-term unknown usage → On-Demand\n• Consistent $/hr spend across EC2, Fargate & Lambda → Savings Plans\n• Steady 24/7 app in a specific Region for 1–3 yrs → Reserved Instances\n• Interruptible batch processing / big data → Spot Instances\n• Bring-your-own per-socket/core server license → Dedicated Hosts\n• Guaranteed AZ capacity for critical launch → Capacity Reservations"
+    },
+
+
+    // --- Concept 6: Scaling Amazon EC2 ---
+    {
+        id: "m2-c6-1",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 6: Scaling Amazon EC2",
+        front: "What is the difference between Scalability and Elasticity in AWS?",
+        back: "• Scalability: A system's potential to grow over time to handle increased load by adding resources (focuses on long-term capacity planning).\n• Elasticity: The dynamic, on-demand adjustment of resources—automatically scaling out during periods of high demand and scaling in when demand decreases for optimal cost efficiency.",
+        visual: `<svg viewBox="0 0 460 130" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="130" rx="8" fill="#0f172a"/>
+            <text x="230" y="18" fill="#5eead4" font-size="10" text-anchor="middle" font-weight="bold">Elasticity: Capacity Automatically Matches Fluctuating Demand</text>
+            <line x1="35" y1="98" x2="430" y2="98" stroke="#475569" stroke-width="1.5"/>
+            <line x1="35" y1="26" x2="35" y2="98" stroke="#475569" stroke-width="1.5"/>
+            <path d="M35 98 Q75 45 105 70 T175 40 T245 75 T315 35 T385 80 T430 55 L430 98 Z" fill="#0ea5e9" fill-opacity="0.25" stroke="#38bdf8" stroke-width="2"/>
+            <g fill="#ff9900" stroke="#fff" stroke-width="1.2">
+                <circle cx="88" cy="58" r="4.5"/>
+                <circle cx="155" cy="52" r="4.5"/>
+                <circle cx="215" cy="68" r="4.5"/>
+                <circle cx="305" cy="40" r="4.5"/>
+                <circle cx="375" cy="76" r="4.5"/>
+            </g>
+            <text x="55" y="114" fill="#94a3b8" font-size="9" text-anchor="middle">12 AM</text>
+            <text x="230" y="114" fill="#fcd34d" font-size="9" text-anchor="middle">Scale Out (Peak) &amp; Scale In (Quiet)</text>
+            <text x="410" y="114" fill="#94a3b8" font-size="9" text-anchor="middle">12 PM</text>
+        </svg>`
+    },
+    {
+        id: "m2-c6-2",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 6: Scaling Amazon EC2",
+        front: "What is the difference between Scaling Up (Vertical) and Scaling Out (Horizontal)?",
+        back: "• Scaling Up (Vertical Scaling): Adding more power (CPU, RAM) to an existing machine so the individual instance can do more work.\n• Scaling Out (Horizontal Scaling): Adding more EC2 instances to the pool so work can be processed in parallel—allowing independent scaling of front-end and back-end tiers.",
+        visual: `<svg viewBox="0 0 460 135" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="135" rx="8" fill="#0f172a"/>
+            <!-- Scaling Up -->
+            <rect x="20" y="14" width="195" height="106" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="117" y="31" fill="#7dd3fc" font-size="10.5" text-anchor="middle" font-weight="bold">Scaling Up (Vertical)</text>
+            <rect x="42" y="76" width="32" height="32" rx="5" fill="#ea580c" stroke="#fed7aa" stroke-width="1.2"/>
+            <rect x="115" y="42" width="66" height="66" rx="7" fill="#0284c7" stroke="#bae6fd" stroke-width="1.5"/>
+            <path d="M78 88 L110 64 M103 63 L110 64 L108 71" stroke="#2dd4bf" stroke-width="2" fill="none"/>
+            <text x="148" y="79" fill="#fff" font-size="9.5" text-anchor="middle" font-weight="bold">Bigger VM</text>
+            <!-- Scaling Out -->
+            <rect x="245" y="14" width="195" height="106" rx="8" fill="#1e293b" stroke="#ff9900" stroke-width="1.5"/>
+            <text x="342" y="31" fill="#fcd34d" font-size="10.5" text-anchor="middle" font-weight="bold">Scaling Out (Horizontal)</text>
+            <g fill="#ea580c" stroke="#fed7aa" stroke-width="1.2">
+                <rect x="265" y="44" width="32" height="28" rx="5"/>
+                <rect x="307" y="44" width="32" height="28" rx="5"/>
+                <rect x="265" y="80" width="32" height="28" rx="5"/>
+                <rect x="307" y="80" width="32" height="28" rx="5"/>
+            </g>
+            <g fill="#334155" stroke="#94a3b8" stroke-dasharray="3 2" stroke-width="1.2">
+                <rect x="362" y="44" width="32" height="28" rx="5"/>
+                <rect x="362" y="80" width="32" height="28" rx="5"/>
+            </g>
+            <path d="M343 76 H358 M353 72 L358 76 L353 80" stroke="#4ade80" stroke-width="1.8" fill="none"/>
+            <text x="415" y="79" fill="#86efac" font-size="8.5" text-anchor="middle" font-weight="bold">+More</text>
+        </svg>`
+    },
+    {
+        id: "m2-c6-3",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 6: Scaling Amazon EC2",
+        front: "Why should you deploy redundant EC2 instances across multiple Availability Zones (AZs)?",
+        back: "Deploying redundant front-end and back-end instances across multiple AZs eliminates single points of failure—if an instance or an entire AZ has an issue, healthy instances in another AZ immediately handle the traffic with zero downtime."
+    },
+    {
+        id: "m2-c6-4",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 6: Scaling Amazon EC2",
+        front: "What is Amazon EC2 Auto Scaling, and which AWS service triggers it with performance metrics?",
+        back: "• Amazon EC2 Auto Scaling: Automatically launches new EC2 instances when demand rises and terminates idle instances when demand drops—so you maintain the exact desired capacity and pay only for instances you use.\n• Amazon CloudWatch: Collects and monitors instance performance, latency, and application metrics to trigger scaling actions automatically."
+    },
+    {
+        id: "m2-c6-5",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 6: Scaling Amazon EC2",
+        front: "What are the two scaling approaches offered by Amazon EC2 Auto Scaling?",
+        back: "1. Dynamic Scaling: Adjusts compute capacity in real time in response to immediate fluctuations in demand.\n2. Predictive Scaling: Preemptively schedules the right number of EC2 instances ahead of time based on anticipated or cyclical demand patterns."
+    },
+    {
+        id: "m2-c6-6",
+        module: "Module 2: Compute in the Cloud",
+        section: "Concept 6: Scaling Amazon EC2",
+        front: "What are the three key capacity settings of an EC2 Auto Scaling Group?",
+        back: "1. Minimum Capacity: The lowest number of EC2 instances allowed (launches immediately when the group is created; ensures availability never drops below this floor).\n2. Desired Capacity: The ideal number of instances needed to handle current workload (defaults to Minimum if not specified).\n3. Maximum Capacity: The upper limit on instances that can be launched (prevents over-scaling and controls costs).",
+        visual: `<svg viewBox="0 0 460 140" class="w-full max-w-md rounded-xl bg-slate-900/90 border border-slate-700 p-2">
+            <rect width="460" height="140" rx="8" fill="#0f172a"/>
+            <!-- Maximum Box -->
+            <rect x="16" y="12" width="428" height="116" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-dasharray="5 3" stroke-width="1.5"/>
+            <text x="368" y="28" fill="#7dd3fc" font-size="9.5" font-weight="bold">Maximum (e.g., 12)</text>
+            <!-- Desired Box -->
+            <rect x="26" y="22" width="275" height="98" rx="7" fill="#0f172a" stroke="#2dd4bf" stroke-dasharray="4 2" stroke-width="1.5"/>
+            <text x="218" y="37" fill="#5eead4" font-size="9.5" font-weight="bold">Desired (e.g., 6)</text>
+            <!-- Minimum Box -->
+            <rect x="36" y="34" width="155" height="78" rx="6" fill="#1e1b4b" stroke="#ff9900" stroke-width="1.5"/>
+            <text x="113" y="48" fill="#fcd34d" font-size="9.5" text-anchor="middle" font-weight="bold">Minimum (e.g., 4)</text>
+            <!-- Active Min Instances -->
+            <g fill="#ea580c" stroke="#fed7aa" stroke-width="1">
+                <rect x="52" y="56" width="50" height="20" rx="4"/><rect x="122" y="56" width="50" height="20" rx="4"/>
+                <rect x="52" y="84" width="50" height="20" rx="4"/><rect x="122" y="84" width="50" height="20" rx="4"/>
+            </g>
+            <!-- Active Desired Instances -->
+            <g fill="#0d9488" stroke="#99f6e4" stroke-width="1">
+                <rect x="215" y="56" width="55" height="20" rx="4"/>
+                <rect x="215" y="84" width="55" height="20" rx="4"/>
+            </g>
+            <!-- Max Headroom Instances -->
+            <g fill="#334155" stroke="#64748b" stroke-dasharray="3 2" stroke-width="1">
+                <rect x="322" y="56" width="48" height="20" rx="4"/><rect x="382" y="56" width="48" height="20" rx="4"/>
+                <rect x="322" y="84" width="48" height="20" rx="4"/><rect x="382" y="84" width="48" height="20" rx="4"/>
+            </g>
+            <text x="376" y="114" fill="#94a3b8" font-size="8.5" text-anchor="middle">Scale-out headroom</text>
+        </svg>`
     }
+
 
 
 
